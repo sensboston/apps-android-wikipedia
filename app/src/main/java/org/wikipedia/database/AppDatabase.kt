@@ -11,6 +11,10 @@ import org.wikipedia.categories.db.Category
 import org.wikipedia.categories.db.CategoryDao
 import org.wikipedia.edit.db.EditSummary
 import org.wikipedia.edit.db.EditSummaryDao
+import org.wikipedia.feed.personalization.db.dao.InterestArticleDao
+import org.wikipedia.feed.personalization.db.dao.InterestTopicDao
+import org.wikipedia.feed.personalization.db.entity.InterestArticle
+import org.wikipedia.feed.personalization.db.entity.InterestTopic
 import org.wikipedia.games.db.DailyGameHistory
 import org.wikipedia.games.db.DailyGameHistoryDao
 import org.wikipedia.games.onthisday.OnThisDayGameViewModel
@@ -36,12 +40,14 @@ import org.wikipedia.talk.db.TalkPageSeen
 import org.wikipedia.talk.db.TalkPageSeenDao
 import org.wikipedia.talk.db.TalkTemplate
 import org.wikipedia.talk.db.TalkTemplateDao
+import org.wikipedia.topics.db.PageTopic
+import org.wikipedia.topics.db.PageTopicDao
 import org.wikipedia.translation.TranslationCacheDao
 import org.wikipedia.translation.TranslationCacheEntry
 import java.time.LocalDate
 
 const val DATABASE_NAME = "wikipedia.db"
-const val DATABASE_VERSION = 34
+const val DATABASE_VERSION = 36
 
 @Database(
     entities = [
@@ -58,6 +64,9 @@ const val DATABASE_VERSION = 34
         Category::class,
         DailyGameHistory::class,
         RecommendedPage::class,
+        InterestTopic::class,
+        InterestArticle::class,
+        PageTopic::class,
         TranslationCacheEntry::class
     ],
     version = DATABASE_VERSION
@@ -84,6 +93,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
     abstract fun dailyGameHistoryDao(): DailyGameHistoryDao
     abstract fun recommendedPageDao(): RecommendedPageDao
+    abstract fun topicInterestDao(): InterestTopicDao
+    abstract fun articleInterestDao(): InterestArticleDao
+    abstract fun pageTopicDao(): PageTopicDao
     abstract fun translationCacheDao(): TranslationCacheDao
 
     companion object {
@@ -323,16 +335,6 @@ abstract class AppDatabase : RoomDatabase() {
                         ")")
             }
         }
-        val MIGRATION_32_33 = object : Migration(32, 33) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("DROP TABLE IF EXISTS `TranslationCacheEntry`")
-                db.execSQL("CREATE TABLE IF NOT EXISTS `TranslationCacheEntry` " +
-                    "(`title` TEXT NOT NULL, `sourceLang` TEXT NOT NULL, `targetLang` TEXT NOT NULL, " +
-                    "`revisionId` TEXT NOT NULL, `translatedHtml` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, " +
-                    "PRIMARY KEY(`title`, `sourceLang`, `targetLang`))")
-            }
-        }
-
         val MIGRATION_30_31 = object : Migration(30, 31) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 // Step 1: Create a temporary table
@@ -369,26 +371,81 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE DailyGameHistory ADD COLUMN currentQuestionIndex INTEGER NOT NULL DEFAULT ${OnThisDayGameViewModel.MAX_QUESTIONS}")
             }
         }
-
-        val MIGRATION_33_34 = object : Migration(33, 34) {
+        val MIGRATION_32_33 = object : Migration(32, 33) {
             override fun migrate(db: SupportSQLiteDatabase) {
-                // Add DailyGameHistory columns for users who had our dev branch at version 33
-                // (where 31->32 created TranslationCacheEntry instead of adding these columns)
-                try {
-                    db.execSQL("ALTER TABLE DailyGameHistory ADD COLUMN status INTEGER NOT NULL DEFAULT 1")
-                    db.execSQL("ALTER TABLE DailyGameHistory ADD COLUMN currentQuestionIndex INTEGER NOT NULL DEFAULT ${OnThisDayGameViewModel.MAX_QUESTIONS}")
-                } catch (_: Exception) {
-                    // columns may already exist if user went through standard upstream path
-                }
+                db.execSQL("CREATE TABLE IF NOT EXISTS InterestTopic (" +
+                        "topicId TEXT NOT NULL," +
+                        "PRIMARY KEY (topicId)" +
+                        ")")
+                db.execSQL("CREATE TABLE IF NOT EXISTS InterestArticle (" +
+                        "apiTitle TEXT NOT NULL," +
+                        "lang TEXT NOT NULL," +
+                        "namespace INTEGER NOT NULL," +
+                        "displayTitle TEXT NOT NULL," +
+                        "description TEXT NOT NULL," +
+                        "thumbUrl TEXT NOT NULL," +
+                        "PRIMARY KEY (apiTitle, lang, namespace)" +
+                        ")")
             }
         }
 
+        val MIGRATION_33_34 = object : Migration(33, 34) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE RecommendedPage ADD COLUMN extract TEXT")
+            }
+        }
+
+        val MIGRATION_34_35 = object : Migration(34, 35) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS PageTopic (" +
+                        "lang TEXT NOT NULL," +
+                        "namespace TEXT NOT NULL," +
+                        "apiTitle TEXT NOT NULL," +
+                        "topic TEXT NOT NULL," +
+                        "score REAL NOT NULL," +
+                        "PRIMARY KEY (lang, namespace, apiTitle, topic)" +
+                        ")")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_PageTopic_lang_namespace_apiTitle ON PageTopic (lang, namespace, apiTitle)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_PageTopic_topic ON PageTopic (topic)")
+            }
+        }
+
+        // Older auto-translate builds used versions 32-34 for a different schema
+        // (TranslationCacheEntry + DailyGameHistory columns), so a database at "34" may lack
+        // upstream's 32->34 changes. Bring any such database up to date idempotently.
+        val MIGRATION_35_36 = object : Migration(35, 36) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                fun addColumnIfMissing(table: String, column: String, definition: String) {
+                    db.query("PRAGMA table_info(`$table`)").use { cursor ->
+                        val nameIndex = cursor.getColumnIndexOrThrow("name")
+                        while (cursor.moveToNext()) {
+                            if (cursor.getString(nameIndex) == column) return
+                        }
+                    }
+                    db.execSQL("ALTER TABLE `$table` ADD COLUMN `$column` $definition")
+                }
+                addColumnIfMissing("DailyGameHistory", "status", "INTEGER NOT NULL DEFAULT 1")
+                addColumnIfMissing("DailyGameHistory", "currentQuestionIndex",
+                    "INTEGER NOT NULL DEFAULT ${OnThisDayGameViewModel.MAX_QUESTIONS}")
+                MIGRATION_32_33.migrate(db)
+                addColumnIfMissing("RecommendedPage", "extract", "TEXT")
+                MIGRATION_34_35.migrate(db)
+                db.execSQL("CREATE TABLE IF NOT EXISTS `TranslationCacheEntry` " +
+                    "(`title` TEXT NOT NULL, `sourceLang` TEXT NOT NULL, `targetLang` TEXT NOT NULL, " +
+                    "`revisionId` TEXT NOT NULL, `translatedHtml` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`title`, `sourceLang`, `targetLang`))")
+            }
+        }
+
+        val ALL_MIGRATIONS = arrayOf(MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23,
+            MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27,
+            MIGRATION_26_28, MIGRATION_27_28, MIGRATION_28_29, MIGRATION_29_30,
+            MIGRATION_30_31, MIGRATION_31_32, MIGRATION_32_33, MIGRATION_33_34,
+            MIGRATION_34_35, MIGRATION_35_36)
+
         val instance: AppDatabase by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
             Room.databaseBuilder(WikipediaApp.instance, AppDatabase::class.java, DATABASE_NAME)
-                .addMigrations(MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23,
-                    MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27,
-                    MIGRATION_26_28, MIGRATION_27_28, MIGRATION_28_29, MIGRATION_29_30,
-                    MIGRATION_30_31, MIGRATION_31_32, MIGRATION_32_33, MIGRATION_33_34)
+                .addMigrations(*ALL_MIGRATIONS)
                 .fallbackToDestructiveMigration(false)
                 .build()
         }
