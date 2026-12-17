@@ -687,6 +687,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     fun clearAutoTranslate() {
         lastCookieLang = ""
+        Prefs.autoTranslatedPageKey = ""
         translationJob?.cancel()
         if (autoTranslateOnLoad) {
             autoTranslateOnLoad = false
@@ -705,6 +706,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         val targetLang = Prefs.translateLanguageCode
         if (targetLang.isEmpty()) return
         val sourceLang = sourceTitle.wikiSite.languageCode
+        Prefs.autoTranslatedPageKey = autoTranslateKey(sourceTitle)
 
         if (TranslationManager.isElementJsProvider()) {
             startElementJsTranslation(sourceLang, targetLang)
@@ -790,6 +792,8 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
             }
         }
     }
+
+    private fun autoTranslateKey(title: PageTitle) = "${title.wikiSite.languageCode}:${title.prefixedText}"
 
     private fun startElementJsTranslation(sourceLang: String, targetLang: String) {
         autoTranslateOnLoad = true
@@ -1418,9 +1422,13 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
         EventPlatformClient.AssociationController.beginNewPageView()
 
-        // Sticky auto-translate only follows internal links — reset for search, back-stack, etc.
-        if (entry.source != HistoryEntry.SOURCE_INTERNAL_LINK) {
+        // Sticky auto-translate follows internal links, and the last translated article stays
+        // translated when reopened (including after the app restarts). Reset for anything else.
+        if (Prefs.translateLanguageCode.isNotEmpty() && Prefs.autoTranslatedPageKey == autoTranslateKey(title)) {
+            autoTranslateOnLoad = true
+        } else if (entry.source != HistoryEntry.SOURCE_INTERNAL_LINK) {
             autoTranslateOnLoad = false
+            Prefs.autoTranslatedPageKey = ""
             translationJob?.cancel()
         }
 

@@ -169,6 +169,10 @@ object Prefs {
         get() = PrefsIoUtil.getString(R.string.preference_key_translate_language, "").orEmpty()
         set(value) = PrefsIoUtil.setString(R.string.preference_key_translate_language, value)
 
+    var autoTranslatedPageKey
+        get() = PrefsIoUtil.getString(R.string.preference_key_auto_translated_page, "").orEmpty()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_auto_translated_page, value)
+
     var googtransCookiesCleared
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_googtrans_cookies_cleared, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_googtrans_cookies_cleared, value)
