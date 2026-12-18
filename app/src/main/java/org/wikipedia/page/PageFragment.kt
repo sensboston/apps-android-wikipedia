@@ -81,7 +81,7 @@ import org.wikipedia.databinding.GroupFindReferencesInPageBinding
 import org.wikipedia.dataclient.RestService
 import org.wikipedia.dataclient.ServiceFactory
 import org.json.JSONObject
-import org.wikipedia.translation.LibreTranslateProvider
+import org.wikipedia.translation.SectionTitleTranslator
 import org.wikipedia.translation.TranslationManager
 import org.wikipedia.translation.TranslationTextExtractor
 import org.wikipedia.translation.WikiSectionDictionary
@@ -125,6 +125,7 @@ import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.ImageUrlUtil
 import org.wikipedia.util.ResourceUtil
 import org.wikipedia.util.ShareUtil
+import org.wikipedia.util.StringUtil
 import org.wikipedia.util.ThrowableUtil
 import org.wikipedia.util.UriUtil
 import org.wikipedia.util.log.L
@@ -765,30 +766,25 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     private fun applyContentsTitleTranslation(sections: List<Section>, sourceLang: String, targetLang: String) {
         val nonLead = sections.filter { !it.isLead && it.title.isNotBlank() }
-        val titles = nonLead.map { it.title }
-        // Layer 1: dictionary — instant, zero network
-        val (dictHits, missing) = WikiSectionDictionary.partition(titles, targetLang)
+        val plainTitles = nonLead.associate { it.anchor to StringUtil.fromHtml(it.title).toString().trim() }
+
+        // Layer 1: dictionary of common English headings — instant, zero network
+        val (dictHits, missing) = if (sourceLang == "en") {
+            WikiSectionDictionary.partition(plainTitles.values.toList(), targetLang)
+        } else {
+            emptyMap<String, String>() to plainTitles.values.toList()
+        }
         if (dictHits.isNotEmpty()) {
-            val titleMap = nonLead
-                .filter { dictHits.containsKey(it.title) }
-                .associate { it.anchor to dictHits[it.title]!! }
-            sidePanelHandler.updateTranslatedTitles(titleMap)
+            sidePanelHandler.updateTranslatedTitles(plainTitles.filterValues { dictHits.containsKey(it) }.mapValues { dictHits[it.value]!! })
         }
 
-        // Layer 2: LibreTranslate for titles not in dictionary — async fallback
+        // Layer 2: translate the remaining titles all at once (Google, then LibreTranslate)
         if (missing.isNotEmpty()) {
             viewLifecycleOwner.lifecycleScope.launch {
-                try {
-                    val translated = withContext(Dispatchers.IO) {
-                        LibreTranslateProvider.translateBatch(missing, sourceLang, targetLang)
-                    }
-                    val titleMap = nonLead
-                        .filter { translated.containsKey(it.title) }
-                        .associate { it.anchor to translated[it.title]!! }
-                    if (titleMap.isNotEmpty()) sidePanelHandler.updateTranslatedTitles(titleMap, merge = true)
-                } catch (e: Exception) {
-                    android.util.Log.w("ElJs", "LibreTranslate titles fallback failed: ${e.message}")
-                }
+                val translated = SectionTitleTranslator.translate(missing, sourceLang, targetLang)
+                if (!isAdded) return@launch
+                val titleMap = plainTitles.filterValues { translated.containsKey(it) }.mapValues { translated[it.value]!! }
+                if (titleMap.isNotEmpty()) sidePanelHandler.updateTranslatedTitles(titleMap, merge = true)
             }
         }
     }
