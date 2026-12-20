@@ -688,7 +688,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
     fun clearAutoTranslate() {
         lastCookieLang = ""
-        Prefs.autoTranslatedPageKey = ""
+        Prefs.autoTranslatedPageKeys = emptyList()
         translationJob?.cancel()
         if (autoTranslateOnLoad) {
             autoTranslateOnLoad = false
@@ -707,7 +707,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         val targetLang = Prefs.translateLanguageCode
         if (targetLang.isEmpty()) return
         val sourceLang = sourceTitle.wikiSite.languageCode
-        Prefs.autoTranslatedPageKey = autoTranslateKey(sourceTitle)
+        rememberAutoTranslatedPage(sourceTitle)
 
         if (TranslationManager.isElementJsProvider()) {
             startElementJsTranslation(sourceLang, targetLang)
@@ -790,6 +790,12 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
     }
 
     private fun autoTranslateKey(title: PageTitle) = "${title.wikiSite.languageCode}:${title.prefixedText}"
+
+    private fun rememberAutoTranslatedPage(title: PageTitle) {
+        val key = autoTranslateKey(title)
+        Prefs.autoTranslatedPageKeys = (listOf(key) + Prefs.autoTranslatedPageKeys.filter { it != key })
+            .take(MAX_AUTO_TRANSLATED_PAGES)
+    }
 
     private fun startElementJsTranslation(sourceLang: String, targetLang: String) {
         autoTranslateOnLoad = true
@@ -1419,13 +1425,13 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
 
         EventPlatformClient.AssociationController.beginNewPageView()
 
-        // Sticky auto-translate follows internal links, and the last translated article stays
-        // translated when reopened (including after the app restarts). Reset for anything else.
-        if (Prefs.translateLanguageCode.isNotEmpty() && Prefs.autoTranslatedPageKey == autoTranslateKey(title)) {
+        // Sticky auto-translate follows internal links, and an article that was translated stays
+        // translated when it is shown again: going back or forward, or after the app restarts.
+        // A new article opened in any other way (search, history, etc.) starts in the original language.
+        if (Prefs.translateLanguageCode.isNotEmpty() && autoTranslateKey(title) in Prefs.autoTranslatedPageKeys) {
             autoTranslateOnLoad = true
         } else if (entry.source != HistoryEntry.SOURCE_INTERNAL_LINK) {
             autoTranslateOnLoad = false
-            Prefs.autoTranslatedPageKey = ""
             translationJob?.cancel()
         }
 
@@ -1911,5 +1917,6 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
         private val REFRESH_SPINNER_ADDITIONAL_OFFSET = (16 * DimenUtil.densityScalar).toInt()
         // Cache last cookie language to avoid redundant cookie operations
         private var lastCookieLang: String = ""
+        private const val MAX_AUTO_TRANSLATED_PAGES = 100
     }
 }
