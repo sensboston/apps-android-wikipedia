@@ -22,10 +22,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -87,6 +88,10 @@ class SearchResultsViewModel : ViewModel() {
 
     private var _refreshSearchResults = MutableStateFlow(0)
 
+    // Advanced search filters; kept here, so they survive a configuration change but not leaving the search screen.
+    private val _filters = MutableStateFlow(SearchFilters())
+    val filters = _filters.asStateFlow()
+
     private val _scrollToTopRequests = MutableStateFlow(0)
     val scrollToTopRequests = _scrollToTopRequests.asStateFlow()
 
@@ -122,9 +127,10 @@ class SearchResultsViewModel : ViewModel() {
                 interleaveSearchAbTest.isInterleaveSearchEnabled(currentLanguageCode))
     }.distinctUntilChanged()
 
-    val isInterleaveSearchEnabled = languageCodeWithInterleaveSearchEnabled
-        .map { (_, isEnabled) -> isEnabled }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    // The advanced search filters use the standard list, so the interleaved one is off while they are set.
+    val isInterleaveSearchEnabled = combine(languageCodeWithInterleaveSearchEnabled, _filters) { (_, isEnabled), filters ->
+        isEnabled && !filters.isActive
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     private val displayedSearchTerm = MutableStateFlow<String?>(null)
 
@@ -140,10 +146,14 @@ class SearchResultsViewModel : ViewModel() {
         combine(
             _searchTerm.debounce { term -> if (term.isNullOrBlank()) 0L else searchDebounceMillis() },
             languageCodeWithInterleaveSearchEnabled,
-            _refreshSearchResults
-        ) { term, (lang, isInterleaveEnabled), _ ->
-            Triple(term, lang, isInterleaveEnabled)
-        }.flatMapLatest { (term, lang, isInterleaveEnabled) ->
+            _refreshSearchResults,
+            _filters
+        ) { term, (lang, isInterleaveEnabled), refresh, filters ->
+            SearchRequest(term, lang, isInterleaveEnabled, filters, refresh)
+        }.onEach {
+            // Updated also for a term that is skipped below, so the list does not wait for it.
+            displayedSearchTerm.value = it.term
+        }.distinctUntilChangedBy { it.key }.flatMapLatest { (term, lang, isInterleaveEnabled, filters) ->
             displayedSearchTerm.value = term
             _relevanceRatings.value = emptyMap()
             // A language change or refresh can re-emit the previous debounced term before the new one settles.
@@ -152,14 +162,20 @@ class SearchResultsViewModel : ViewModel() {
             }
             searchStartMillis = System.currentTimeMillis()
             // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
-            if (term.isNullOrBlank()) {
+            // With filters set, the query is built from them, and it can be searched even with no typed term.
+            val searchQuery = if (filters.isActive) filters.buildQuery(term) else term
+            if (searchQuery.isNullOrBlank()) {
                 val notLoading = LoadState.NotLoading(endOfPaginationReached = false)
                 return@flatMapLatest flowOf(PagingData.empty(LoadStates(refresh = notLoading, prepend = notLoading, append = notLoading)))
             }
-            val repository = if (isInterleaveEnabled) interleaveSearchRepository else standardSearchRepository
+            val repository = when {
+                filters.isActive -> AdvancedSearchRepository(filters)
+                isInterleaveEnabled -> interleaveSearchRepository
+                else -> standardSearchRepository
+            }
             Pager(PagingConfig(pageSize = batchSize)) {
                 SearchResultsPagingSource(
-                    searchTerm = term,
+                    searchTerm = searchQuery,
                     languageCode = lang,
                     countsPerLanguageCode = countsPerLanguageCode,
                     invokeSource = invokeSource,
@@ -215,6 +231,13 @@ class SearchResultsViewModel : ViewModel() {
         }
         _languageCode.value = code
         maybeSendInterleaveSearchExposure()
+    }
+
+    fun updateFilters(filters: SearchFilters) {
+        if (_filters.value != filters) {
+            requestScrollToTop()
+        }
+        _filters.value = filters
     }
 
     fun refreshSearchResults() {
@@ -343,6 +366,21 @@ class SearchResultsViewModel : ViewModel() {
             sessionToken = sessionToken,
             primaryLanguage = WikipediaApp.instance.languageState.appLanguageCode
         ))
+    }
+
+    private data class SearchRequest(
+        val term: String?,
+        val languageCode: String,
+        val isInterleaveEnabled: Boolean,
+        val filters: SearchFilters,
+        val refresh: Int
+    ) {
+        // With filters set, a term change that leaves the built query the same does not search again.
+        val key get() = if (filters.isActive) {
+            listOf(filters.buildQuery(term), languageCode, filters.namespace, filters.sort, refresh)
+        } else {
+            listOf(term, languageCode, isInterleaveEnabled, refresh)
+        }
     }
 
     // A list that showed the result while its page summary was loading.

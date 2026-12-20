@@ -176,6 +176,12 @@ class SearchResultsFragment : Fragment() {
         viewModel.updateSearchTerm("")
     }
 
+    val filters get() = viewModel.filters.value
+
+    fun updateFilters(filters: SearchFilters) {
+        viewModel.updateFilters(filters)
+    }
+
     private fun callback(): SearchResultCallback? {
         return getCallback(this, SearchResultCallback::class.java)
     }

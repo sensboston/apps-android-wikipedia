@@ -49,7 +49,8 @@ import org.wikipedia.util.ResourceUtil
 import org.wikipedia.views.LanguageScrollView
 import java.util.Locale
 
-class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.Callback, LanguageScrollView.Callback {
+class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.Callback, LanguageScrollView.Callback,
+    AdvancedSearchDialog.Callback {
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
     private var app = WikipediaApp.instance
@@ -137,6 +138,10 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         initialLanguageList = JsonUtil.encodeToString(app.languageState.appLanguageCodes).orEmpty()
         binding.searchContainer.setOnClickListener { onSearchContainerClick() }
         binding.searchLangButton.setOnClickListener { onLangButtonClick() }
+        binding.searchFilterButton.setOnClickListener { showAdvancedSearchDialog() }
+        binding.searchFiltersChip.setOnClickListener { showAdvancedSearchDialog() }
+        binding.searchFiltersChip.setOnCloseIconClickListener { onSearchFiltersChanged(SearchFilters()) }
+        binding.searchFiltersChip.closeIconContentDescription = getString(R.string.advanced_search_clear)
         initSearchView()
         if (invokeSource == InvokeSource.PLACES) {
             Prefs.selectedLanguagePositionInSearch = app.languageState.appLanguageCodes.indexOf(Prefs.placesWikiCode)
@@ -164,7 +169,8 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         startSearch(query, langBtnClicked)
         binding.searchCabView.setCloseButtonVisibility(query)
         recentSearchesFragment.binding.namespacesContainer.isVisible = invokeSource != InvokeSource.PLACES
-        if (!query.isNullOrBlank()) {
+        updateFiltersView()
+        if (!query.isNullOrBlank() || hasSearchFilters) {
             showPanel(PANEL_SEARCH_RESULTS)
         }
     }
@@ -268,6 +274,71 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
         ExclusiveBottomSheetPresenter.show(childFragmentManager, SemanticSearchInfoDialog.newInstance(searchLanguageCode))
     }
 
+    override fun onSearchFiltersChanged(filters: SearchFilters) {
+        if (!isAdded) {
+            return
+        }
+        searchResultsFragment.updateFilters(filters)
+        updateFiltersView()
+        // The search bar shows the exact phrase, so that the two never differ.
+        val phrase = filters.exactPhrase.trim()
+        if (phrase.isNotEmpty() && phrase != query?.trim()) {
+            binding.searchCabView.setOnQueryTextListener(null)
+            binding.searchCabView.setQuery(phrase, false)
+            binding.searchCabView.setOnQueryTextListener(searchQueryListener)
+            binding.searchCabView.setCloseButtonVisibility(phrase)
+            query = phrase
+        }
+        if (filters.isActive) {
+            showPanel(PANEL_SEARCH_RESULTS)
+            searchResultsFragment.startSearch(query, force = false, isFromRecentSearch = false)
+        } else if (query.isNullOrBlank()) {
+            showPanel(PANEL_RECENT_SEARCHES)
+        }
+    }
+
+    private val hasSearchFilters get() = searchResultsFragment.filters.isActive
+
+    private fun showAdvancedSearchDialog() {
+        DeviceUtil.hideSoftKeyboard(requireActivity())
+        val filters = searchResultsFragment.filters
+        val term = query?.trim().orEmpty()
+        // On the first open, the typed text goes into the exact phrase. Once filters are set,
+        // an empty exact phrase was cleared on purpose, so the typed text stays plain words.
+        val dialogFilters = if (!filters.isActive && term.isNotEmpty()) filters.copy(exactPhrase = term) else filters
+        ExclusiveBottomSheetPresenter.show(childFragmentManager,
+            AdvancedSearchDialog.newInstance(dialogFilters, query))
+    }
+
+    // While the exact phrase is set, it follows what is typed in the search bar.
+    // Clearing the search bar starts a new search, so all the filters are reset then.
+    private fun syncExactPhrase(term: String?) {
+        if (_binding == null) {
+            return
+        }
+        val filters = searchResultsFragment.filters
+        val text = term?.trim().orEmpty()
+        val previous = query?.trim().orEmpty()
+        if (text.isEmpty() && previous.isNotEmpty() && filters.isActive) {
+            searchResultsFragment.updateFilters(SearchFilters())
+            updateFiltersView()
+            return
+        }
+        if (filters.exactPhrase.isNotBlank() && filters.exactPhrase != text) {
+            searchResultsFragment.updateFilters(filters.copy(exactPhrase = text))
+            updateFiltersView()
+        }
+    }
+
+    private fun updateFiltersView() {
+        val filters = searchResultsFragment.filters
+        binding.searchFilterButton.isVisible = (Prefs.isAdvancedSearchEnabled || filters.isActive) && invokeSource != InvokeSource.PLACES
+        binding.searchFilterButton.setColorFilter(ResourceUtil.getThemedColor(requireContext(),
+            if (filters.isActive) R.attr.progressive_color else R.attr.placeholder_color))
+        binding.searchFiltersContainer.isVisible = filters.isActive
+        binding.searchFiltersChip.text = getString(R.string.advanced_search_chip, filters.activeCount)
+    }
+
     private fun onSearchContainerClick() {
         // Give the root container view an empty click handler, so that click events won't
         // get passed down to any underlying views (e.g. a PageFragment on top of which
@@ -280,10 +351,12 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
     }
 
     private fun startSearch(term: String?, force: Boolean, isFromRecentSearch: Boolean = false) {
+        syncExactPhrase(term)
         if (!isSearchActive) {
             openSearch()
         }
-        if (term.isNullOrBlank()) {
+        // With advanced search filters set, the results are shown even with no typed term.
+        if (term.isNullOrBlank() && !hasSearchFilters) {
             showPanel(PANEL_RECENT_SEARCHES)
             searchResultsFragment.clearSearch()
         } else if (activePanel == PANEL_RECENT_SEARCHES) {
@@ -291,7 +364,7 @@ class SearchFragment : Fragment(), SearchResultCallback, RecentSearchesFragment.
             showPanel(PANEL_SEARCH_RESULTS)
         }
         query = term
-        if (term.isNullOrBlank() && !force) {
+        if (term.isNullOrBlank() && !force && !hasSearchFilters) {
             return
         }
         binding.searchContainer.postDelayed({

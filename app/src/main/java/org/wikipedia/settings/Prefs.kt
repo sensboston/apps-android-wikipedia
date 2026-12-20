@@ -170,6 +170,10 @@ object Prefs {
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_search_snippets, false)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_search_snippets, value)
 
+    var isAdvancedSearchEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_advanced_search, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_advanced_search, value)
+
     var translateLanguageCode
         get() = PrefsIoUtil.getString(R.string.preference_key_translate_language, "").orEmpty()
         set(value) = PrefsIoUtil.setString(R.string.preference_key_translate_language, value)

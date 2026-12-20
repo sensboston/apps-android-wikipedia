@@ -243,6 +243,7 @@
     <string name="preference_key_margin_size_multiplier">marginSizeMultiplier</string>
     <string name="preference_key_text_justify">textJustify</string>
     <string name="preference_key_search_snippets">searchSnippets</string>
+    <string name="preference_key_advanced_search">advancedSearch</string>
     <string name="preference_category_search" translatable="false">searchCategory</string>
     <string name="preference_key_text_hyphenation">textHyphenation</string>
     <string name="preference_key_translate_language">translateLanguage</string>

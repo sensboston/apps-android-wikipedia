@@ -90,6 +90,24 @@ interface Service {
         @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS
     ): Response<MwQueryResponse>
 
+    // Full-text search for the advanced search filters: the namespace and the sort order are parameters here.
+    @GET(
+        MW_API_PREFIX + "action=query&converttitles=" +
+                "&ppprop=mainpage|disambiguation" +
+                "&generator=search&gsrwhat=text" +
+                "&inprop=varianttitles|displaytitle" +
+                "&gsrinfo=&gsrprop=redirecttitle|snippet|sectiontitle&piprop=thumbnail&pilicense=any&pithumbsize=" +
+                PREFERRED_THUMB_SIZE
+    )
+    suspend fun fullTextSearchFiltered(
+        @Query("gsrsearch") searchTerm: String?,
+        @Query("gsrlimit") gsrLimit: Int,
+        @Query("gsroffset") gsrOffset: Int?,
+        @Query("gsrnamespace") namespace: String,
+        @Query("gsrsort") sort: String?,
+        @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS
+    ): Response<MwQueryResponse>
+
     @GET(MW_API_PREFIX + "action=query&list=allusers&auwitheditsonly=1")
     suspend fun prefixSearchUsers(
             @Query("auprefix") prefix: String,
