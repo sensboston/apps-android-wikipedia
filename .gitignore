@@ -47,3 +47,6 @@ device*.png
 
 # Log Files
 *.log
+
+# Local notes for Claude Code (not for the repository)
+CLAUDE.local.md
