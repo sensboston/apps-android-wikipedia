@@ -10,42 +10,49 @@ import org.wikipedia.database.AppDatabase
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
+import org.wikipedia.search.interleave.InterleaveListInfo
 import org.wikipedia.settings.Prefs
 import org.wikipedia.util.StringUtil
 
-class StandardSearchRepository : SearchRepository<StandardSearchResults> {
+class StandardSearchRepository(
+    private val includesLocalResults: Boolean = true,
+    private val mergesFullTextSnippets: Boolean = false
+) : SearchRepository<StandardSearchResults> {
     override suspend fun search(
         searchTerm: String,
         languageCode: String,
         invokeSource: Constants.InvokeSource,
         continuation: Int?,
         batchSize: Int,
-        isPrefixSearch: Boolean,
-        countsPerLanguageCode: MutableList<Pair<String, Int>>
+        isPrefixSearch: Boolean
     ): StandardSearchResults {
         val wikiSite = WikiSite.forLanguageCode(languageCode)
-        val resultList = mutableListOf<SearchResult>()
+        // Local results are kept out of the lexical list so that it is built by the shared lexical list spec, like on iOS.
+        val localResults = mutableListOf<SearchResult>()
+        val lexicalResults = mutableListOf<SearchResult>()
         var response: MwQueryResponse? = null
         var currentContinuation = continuation
         var lastXSearchIdPrefix: String? = null
         var lastXSearchIdFullText: String? = null
-        var isFullTextLoaded = false
 
         if (isPrefixSearch) {
-            if (searchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
+            // The query is sent as typed, but the spaces around it do not change which local pages match.
+            val localSearchTerm = searchTerm.trim()
+            if (includesLocalResults && localSearchTerm.length >= 2 && invokeSource != Constants.InvokeSource.PLACES) {
                 withContext(Dispatchers.IO) {
                     listOf(async {
-                        getSearchResultsFromTabs(wikiSite, searchTerm)
+                        getSearchResultsFromTabs(wikiSite, localSearchTerm)
                     }, async {
-                        AppDatabase.instance.historyEntryWithImageDao().findHistoryItem(wikiSite, searchTerm)
+                        AppDatabase.instance.historyEntryWithImageDao().findHistoryItem(wikiSite, localSearchTerm)
                     }, async {
-                        AppDatabase.instance.readingListPageDao().findPageForSearchQueryInAnyList(wikiSite, searchTerm)
+                        AppDatabase.instance.readingListPageDao().findPageForSearchQueryInAnyList(wikiSite, localSearchTerm)
                     }).awaitAll().forEach {
-                        resultList.addAll(it.results.take(1))
+                        localResults.addAll(it.results.take(1))
                     }
                 }
             }
-            if (Prefs.isSearchSnippetsEnabled) {
+            // The interleaved (semantic) search merges its own snippets, so leave it as is.
+            if (Prefs.isSearchSnippetsEnabled && !mergesFullTextSnippets) {
                 // Run title (prefix) search and full-text search in parallel, so that
                 // text snippets with the search term are shown while typing.
                 val (prefixResponse, fullTextResponse) = withContext(Dispatchers.IO) {
@@ -59,60 +66,43 @@ class StandardSearchRepository : SearchRepository<StandardSearchResults> {
                 currentContinuation = response?.continuation?.gsroffset
                 val prefixResults = SearchResultsViewModel.buildList(prefixResponse.body(), invokeSource, wikiSite, SearchResult.SearchResultType.PREFIX)
                 val fullTextResults = SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.FULL_TEXT)
-                val snippetsByTitle = fullTextResults.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageTitle.prefixedText }
+                val snippetsByPageId = fullTextResults.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageId }
                 // Title matches keep opening the article top, but borrow the text snippet if there is one.
-                resultList.addAll(prefixResults.map { result ->
-                    val match = snippetsByTitle[result.pageTitle.prefixedText]
+                lexicalResults.addAll(prefixResults.map { result ->
+                    val match = snippetsByPageId[result.pageId]
                     if (result.snippet.isNullOrBlank() && match != null) result.copy(snippet = match.snippet) else result
                 })
-                resultList.addAll(fullTextResults)
-                isFullTextLoaded = true
-            } else {
-                val prefixResponse = ServiceFactory.get(wikiSite).prefixSearchResponse(searchTerm, batchSize, 0)
-                lastXSearchIdPrefix = prefixResponse.headers()["x-search-id"]
-                response = prefixResponse.body()
-                currentContinuation = 0
+                lexicalResults.addAll(fullTextResults)
+                return StandardSearchResults(
+                    results = lexicalResults.distinctBy { it.pageId },
+                    continuation = currentContinuation,
+                    xSearchIdPrefix = lastXSearchIdPrefix,
+                    xSearchIdFullText = lastXSearchIdFullText,
+                    localResults = localResults.distinctBy { it.pageTitle.prefixedText }
+                )
             }
+            val prefixResponse = ServiceFactory.get(wikiSite).prefixSearchResponse(searchTerm, batchSize, 0)
+            lastXSearchIdPrefix = prefixResponse.headers()["x-search-id"]
+            response = prefixResponse.body()
+            currentContinuation = 0
         }
 
-        if (!isFullTextLoaded) {
-            resultList.addAll(SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.PREFIX))
-        }
+        lexicalResults.addAll(SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.PREFIX))
 
-        if (!isFullTextLoaded && resultList.size < batchSize) {
-            val fullTextResponse = ServiceFactory.get(wikiSite)
-                .fullTextSearchResponse(searchTerm, batchSize, currentContinuation)
+        if (lexicalResults.size < batchSize) {
+            val fullTextResponse = ServiceFactory.get(wikiSite).fullTextSearchResponse(searchTerm, batchSize, currentContinuation)
             lastXSearchIdFullText = fullTextResponse.headers()["x-search-id"]
             response = fullTextResponse.body()
             currentContinuation = response?.continuation?.gsroffset
-            resultList.addAll(SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.FULL_TEXT))
-        }
-
-        if (resultList.isEmpty() && response?.continuation == null) {
-            countsPerLanguageCode.clear()
-            WikipediaApp.instance.languageState.appLanguageCodes.forEach { langCode ->
-                var countResultSize = 0
-                if (langCode != languageCode) {
-                    val prefixSearchResponse = ServiceFactory.get(WikiSite.forLanguageCode(langCode))
-                        .prefixSearch(searchTerm, batchSize, 0)
-                    prefixSearchResponse.query?.pages?.let {
-                        countResultSize = it.size
-                    }
-                    if (countResultSize == 0) {
-                        val fullTextSearchResponse = ServiceFactory.get(WikiSite.forLanguageCode(langCode))
-                            .fullTextSearch(searchTerm, batchSize, null)
-                        countResultSize = fullTextSearchResponse.query?.pages?.size ?: 0
-                    }
-                }
-                countsPerLanguageCode.add(langCode to countResultSize)
-            }
+            lexicalResults.addAll(SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.FULL_TEXT))
         }
 
         return StandardSearchResults(
-            results = resultList.distinctBy { it.pageTitle.prefixedText }.toMutableList(),
+            results = if (mergesFullTextSnippets) mergeDuplicates(lexicalResults) else lexicalResults.distinctBy { it.pageId },
             continuation = currentContinuation,
             xSearchIdPrefix = lastXSearchIdPrefix,
-            xSearchIdFullText = lastXSearchIdFullText
+            xSearchIdFullText = lastXSearchIdFullText,
+            localResults = localResults.distinctBy { it.pageTitle.prefixedText }
         )
     }
 
@@ -126,11 +116,38 @@ class StandardSearchRepository : SearchRepository<StandardSearchResults> {
         }
         return SearchResults()
     }
+
+    companion object {
+        // The version of the shared lexical list spec that this list follows; bump it with any change to the list.
+        const val LEXICAL_VERSION = 1
+
+        fun mergeDuplicates(results: List<SearchResult>): List<SearchResult> {
+            val snippetSources = results.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageId }
+            return results.distinctBy { it.pageId }.map { result ->
+                val snippetSource = snippetSources[result.pageId]
+                if (result.snippet.isNullOrBlank() && snippetSource != null) {
+                    result.copy(
+                        pageTitle = result.pageTitle.copy(fragment = snippetSource.pageTitle.fragment),
+                        snippet = snippetSource.snippet,
+                        sectionTitle = snippetSource.sectionTitle
+                    )
+                } else {
+                    result
+                }
+            }
+        }
+    }
 }
 
 data class StandardSearchResults(
     var results: List<SearchResult>,
     val continuation: Int?,
     val xSearchIdPrefix: String? = null,
-    val xSearchIdFullText: String? = null
-)
+    val xSearchIdFullText: String? = null,
+    val xSearchIdSemantic: String? = null,
+    // Tab, history and reading list matches, shown above the results and never merged with them.
+    val localResults: List<SearchResult> = emptyList(),
+    val interleaveListInfo: InterleaveListInfo? = null
+) {
+    val interleaveState get() = interleaveListInfo?.interleaveState
+}
