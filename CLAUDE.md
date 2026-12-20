@@ -90,9 +90,8 @@ adb install -r app/build/outputs/apk/dev/debug/app-dev-debug.apk
 adb shell am start -n org.wikipedia.dev/org.wikipedia.main.MainActivity
 
 # Demoscene/user release:
-./gradlew assembleProdRelease
+./gradlew assembleProdRelease --no-configuration-cache   # иначе дата в versionName берётся из кэша
 scp app/build/outputs/apk/prod/release/app-prod-release.apk ubuntu@129.80.19.104:/var/www/html/demos/wiki/wiki.apk
-scp app/build/outputs/apk/prod/release/app-prod-release.apk ubuntu@129.80.19.104:/var/www/html/wiki.apk
 ```
 
 Check `adb logcat -d -s Wikipedia:V *:E` for errors.
