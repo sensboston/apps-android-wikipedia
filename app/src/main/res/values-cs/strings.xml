@@ -531,6 +531,15 @@
   <string name="preference_title_search_snippets">Úryvky textu ve vyhledávání</string>
   <string name="preference_summary_search_snippets">Při psaní zobrazí text článku s hledanými slovy. Každé hledání vyžaduje jeden požadavek do sítě navíc.</string>
   <string name="text_hyphenation_label">Dělení</string>
+  <string name="auto_translate_section_title">Automatický překlad</string>
+  <string name="preference_title_auto_translate_language">Cílový jazyk</string>
+  <string name="preference_summary_translate_language_none">Klepnutím vyberte cílový jazyk</string>
+  <string name="preference_summary_translate_language">Jazyk: %s</string>
+  <string name="preference_title_translate_language">Jazyk automatického překladu</string>
+  <string name="auto_translate_none">Žádný</string>
+  <string name="auto_translate_lang_item">%s (auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Automatický překlad</string>
+  <string name="auto_translate_source_lang_subtitle">Původní článek</string>
   <string name="editing_syntax_highlight_label">Zvýraznění syntaxe</string>
   <string name="editing_line_numbers_label">Zobrazit čísla řádků</string>
   <string name="editing_monospace_font_label">Použít monospace font</string>

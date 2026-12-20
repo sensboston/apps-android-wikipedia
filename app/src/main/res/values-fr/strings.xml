@@ -610,6 +610,15 @@
   <string name="preference_title_search_snippets">Extraits de texte dans la recherche</string>
   <string name="preference_summary_search_snippets">Affiche le texte de l’article avec les mots recherchés pendant la saisie. Chaque recherche fait une requête réseau supplémentaire.</string>
   <string name="text_hyphenation_label">Coupure</string>
+  <string name="auto_translate_section_title">Traduction automatique</string>
+  <string name="preference_title_auto_translate_language">Langue cible</string>
+  <string name="preference_summary_translate_language_none">Appuyez pour choisir la langue cible</string>
+  <string name="preference_summary_translate_language">Langue : %s</string>
+  <string name="preference_title_translate_language">Langue de la traduction automatique</string>
+  <string name="auto_translate_none">Aucune</string>
+  <string name="auto_translate_lang_item">%s (auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Traduction automatique</string>
+  <string name="auto_translate_source_lang_subtitle">Article original</string>
   <string name="editing_syntax_highlight_label">Mise en évidence de la syntaxe</string>
   <string name="editing_line_numbers_label">Afficher les numéros de ligne</string>
   <string name="editing_monospace_font_label">Utiliser une police à chasse fixe</string>

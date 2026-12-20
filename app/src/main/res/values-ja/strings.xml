@@ -592,6 +592,15 @@
   <string name="preference_title_search_snippets">検索でテキストの抜粋を表示</string>
   <string name="preference_summary_search_snippets">入力中に検索語を含む記事本文を表示します。検索ごとにネットワーク要求が1回増えます。</string>
   <string name="text_hyphenation_label">ハイフネーション</string>
+  <string name="auto_translate_section_title">自動翻訳</string>
+  <string name="preference_title_auto_translate_language">翻訳先の言語</string>
+  <string name="preference_summary_translate_language_none">タップして翻訳先の言語を選択</string>
+  <string name="preference_summary_translate_language">言語: %s</string>
+  <string name="preference_title_translate_language">自動翻訳の言語</string>
+  <string name="auto_translate_none">なし</string>
+  <string name="auto_translate_lang_item">%s (自動)</string>
+  <string name="auto_translate_lang_item_subtitle">自動翻訳</string>
+  <string name="auto_translate_source_lang_subtitle">元の記事</string>
   <string name="editing_syntax_highlight_label">構文の強調</string>
   <string name="editing_line_numbers_label">行番号を表示</string>
   <string name="editing_monospace_font_label">等幅フォントを使用</string>

@@ -589,6 +589,15 @@
   <string name="preference_title_search_snippets">Fragmenty tekstu w wyszukiwaniu</string>
   <string name="preference_summary_search_snippets">Podczas pisania pokazuje tekst artykułu ze szukanymi słowami. Każde wyszukiwanie wysyła jedno dodatkowe zapytanie sieciowe.</string>
   <string name="text_hyphenation_label">Dzielenie</string>
+  <string name="auto_translate_section_title">Automatyczne tłumaczenie</string>
+  <string name="preference_title_auto_translate_language">Język docelowy</string>
+  <string name="preference_summary_translate_language_none">Dotknij, aby wybrać język docelowy</string>
+  <string name="preference_summary_translate_language">Język: %s</string>
+  <string name="preference_title_translate_language">Język automatycznego tłumaczenia</string>
+  <string name="auto_translate_none">Brak</string>
+  <string name="auto_translate_lang_item">%s (auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Automatyczne tłumaczenie</string>
+  <string name="auto_translate_source_lang_subtitle">Oryginalny artykuł</string>
   <string name="editing_syntax_highlight_label">Podświetlanie składni</string>
   <string name="editing_line_numbers_label">Pokaż numery linii</string>
   <string name="editing_monospace_font_label">Użyj czcionki o stałej szerokości</string>

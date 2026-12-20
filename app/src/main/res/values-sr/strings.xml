@@ -499,6 +499,15 @@
   <string name="preference_title_search_snippets">Одломци текста у претрази</string>
   <string name="preference_summary_search_snippets">Приказује текст чланка са траженим речима док куцате. Свака претрага шаље један додатни мрежни захтев.</string>
   <string name="text_hyphenation_label">Преламање</string>
+  <string name="auto_translate_section_title">Аутоматски превод</string>
+  <string name="preference_title_auto_translate_language">Циљни језик</string>
+  <string name="preference_summary_translate_language_none">Додирните да изаберете циљни језик</string>
+  <string name="preference_summary_translate_language">Језик: %s</string>
+  <string name="preference_title_translate_language">Језик аутоматског превода</string>
+  <string name="auto_translate_none">Ниједан</string>
+  <string name="auto_translate_lang_item">%s (ауто)</string>
+  <string name="auto_translate_lang_item_subtitle">Аутоматски превод</string>
+  <string name="auto_translate_source_lang_subtitle">Изворни чланак</string>
   <string name="text_style_title">Фонт</string>
   <string name="theme_category_reading">Читање</string>
   <string name="theme_category_editing">Уређивање</string>

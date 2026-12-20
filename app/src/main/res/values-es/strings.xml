@@ -611,6 +611,15 @@
   <string name="preference_title_search_snippets">Fragmentos de texto en la búsqueda</string>
   <string name="preference_summary_search_snippets">Muestra texto del artículo con las palabras buscadas mientras escribes. Cada búsqueda hace una solicitud de red adicional.</string>
   <string name="text_hyphenation_label">Separación</string>
+  <string name="auto_translate_section_title">Traducción automática</string>
+  <string name="preference_title_auto_translate_language">Idioma de destino</string>
+  <string name="preference_summary_translate_language_none">Toca para elegir el idioma de destino</string>
+  <string name="preference_summary_translate_language">Idioma: %s</string>
+  <string name="preference_title_translate_language">Idioma de la traducción automática</string>
+  <string name="auto_translate_none">Ninguno</string>
+  <string name="auto_translate_lang_item">%s (auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Traducción automática</string>
+  <string name="auto_translate_source_lang_subtitle">Artículo original</string>
   <string name="editing_syntax_highlight_label">Resaltado de sintaxis</string>
   <string name="editing_line_numbers_label">Mostrar números de línea</string>
   <string name="editing_monospace_font_label">Usar fuente monoespaciada</string>

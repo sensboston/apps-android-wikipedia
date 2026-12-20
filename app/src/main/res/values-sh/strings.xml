@@ -414,6 +414,15 @@
   <string name="preference_title_search_snippets">Isječci teksta u pretrazi</string>
   <string name="preference_summary_search_snippets">Prikazuje tekst članka s traženim riječima dok kucate. Svaka pretraga šalje jedan dodatni mrežni zahtjev.</string>
   <string name="text_hyphenation_label">Rastavljanje</string>
+  <string name="auto_translate_section_title">Automatski prijevod</string>
+  <string name="preference_title_auto_translate_language">Ciljni jezik</string>
+  <string name="preference_summary_translate_language_none">Dodirnite za odabir ciljnog jezika</string>
+  <string name="preference_summary_translate_language">Jezik: %s</string>
+  <string name="preference_title_translate_language">Jezik automatskog prijevoda</string>
+  <string name="auto_translate_none">Nijedan</string>
+  <string name="auto_translate_lang_item">%s (auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Automatski prijevod</string>
+  <string name="auto_translate_source_lang_subtitle">Izvorni članak</string>
   <string name="theme_category_editing">Uređivanje</string>
   <string name="editing_syntax_highlight_label">Isticanje sintakse</string>
   <string name="editing_line_numbers_label">Prikaži brojeve redova</string>

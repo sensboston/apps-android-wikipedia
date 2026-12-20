@@ -415,7 +415,7 @@
     <string name="tool_tip_bookmark_icon_text">Tap on the bookmark icon to save the article to a reading list.</string>
     <string name="page_view_in_browser">View page in browser</string>
     <string name="page_view_translated_in_browser">View translated to %s article in browser</string>
-    <string name="preference_title_translate_language">Translate articles in browser</string>
+    <string name="preference_title_translate_language">Auto-translate language</string>
     <string name="preference_summary_translate_language">Language: %s</string>
     <string name="preference_summary_translate_language_none">Tap to select target language</string>
     <string name="preference_title_translate_clear_cache">Translation cache</string>

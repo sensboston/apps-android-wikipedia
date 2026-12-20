@@ -584,6 +584,15 @@
   <string name="preference_title_search_snippets">Textausschnitte in der Suche</string>
   <string name="preference_summary_search_snippets">Zeigt beim Tippen Artikeltext mit den Suchwörtern. Jede Suche sendet eine zusätzliche Netzwerkanfrage.</string>
   <string name="text_hyphenation_label">Silbentrennung</string>
+  <string name="auto_translate_section_title">Automatische Übersetzung</string>
+  <string name="preference_title_auto_translate_language">Zielsprache</string>
+  <string name="preference_summary_translate_language_none">Tippen, um die Zielsprache auszuwählen</string>
+  <string name="preference_summary_translate_language">Sprache: %s</string>
+  <string name="preference_title_translate_language">Sprache der automatischen Übersetzung</string>
+  <string name="auto_translate_none">Keine</string>
+  <string name="auto_translate_lang_item">%s (Auto)</string>
+  <string name="auto_translate_lang_item_subtitle">Automatische Übersetzung</string>
+  <string name="auto_translate_source_lang_subtitle">Originalartikel</string>
   <string name="editing_syntax_highlight_label">Syntaxhervorhebung</string>
   <string name="editing_line_numbers_label">Zeilennummern anzeigen</string>
   <string name="editing_monospace_font_label">Monospace-Schriftarten verwenden</string>

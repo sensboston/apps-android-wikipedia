@@ -521,6 +521,15 @@
   <string name="preference_title_search_snippets">Odlomki besedila pri iskanju</string>
   <string name="preference_summary_search_snippets">Med tipkanjem prikaže besedilo članka z iskanimi besedami. Vsako iskanje pošlje eno dodatno omrežno zahtevo.</string>
   <string name="text_hyphenation_label">Deljenje</string>
+  <string name="auto_translate_section_title">Samodejni prevod</string>
+  <string name="preference_title_auto_translate_language">Ciljni jezik</string>
+  <string name="preference_summary_translate_language_none">Tapnite za izbiro ciljnega jezika</string>
+  <string name="preference_summary_translate_language">Jezik: %s</string>
+  <string name="preference_title_translate_language">Jezik samodejnega prevoda</string>
+  <string name="auto_translate_none">Brez</string>
+  <string name="auto_translate_lang_item">%s (samodejno)</string>
+  <string name="auto_translate_lang_item_subtitle">Samodejni prevod</string>
+  <string name="auto_translate_source_lang_subtitle">Izvirni članek</string>
   <string name="editing_syntax_highlight_label">Označevanje skladnje</string>
   <string name="editing_line_numbers_label">Prikaži številke vrstic</string>
   <string name="editing_monospace_font_label">Uporabi pisavo monospace</string>

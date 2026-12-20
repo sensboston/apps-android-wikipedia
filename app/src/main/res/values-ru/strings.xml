@@ -600,6 +600,15 @@
   <string name="preference_title_search_snippets">Фрагменты текста в поиске</string>
   <string name="preference_summary_search_snippets">Показывать текст статьи с искомыми словами прямо при наборе. Каждый поиск делает один дополнительный сетевой запрос.</string>
   <string name="text_hyphenation_label">Переносы</string>
+  <string name="auto_translate_section_title">Автоперевод</string>
+  <string name="preference_title_auto_translate_language">Язык перевода</string>
+  <string name="preference_summary_translate_language_none">Нажмите, чтобы выбрать язык перевода</string>
+  <string name="preference_summary_translate_language">Язык: %s</string>
+  <string name="preference_title_translate_language">Язык автоперевода</string>
+  <string name="auto_translate_none">Нет</string>
+  <string name="auto_translate_lang_item">%s (авто)</string>
+  <string name="auto_translate_lang_item_subtitle">Автоперевод</string>
+  <string name="auto_translate_source_lang_subtitle">Оригинал статьи</string>
   <string name="editing_syntax_highlight_label">Подсветка синтаксиса</string>
   <string name="editing_line_numbers_label">Показывать номера строк</string>
   <string name="editing_monospace_font_label">Использовать моноширинный шрифт</string>
