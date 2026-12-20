@@ -548,6 +548,8 @@
   <string name="margin_size_decrease">여백 줄이기</string>
   <string name="margin_size_label">여백</string>
   <string name="text_justify_label">양쪽 맞춤</string>
+  <string name="preference_title_search_snippets">검색에서 본문 발췌 표시</string>
+  <string name="preference_summary_search_snippets">입력하는 동안 검색어가 포함된 문서 본문을 표시합니다. 검색할 때마다 네트워크 요청이 한 번 더 발생합니다.</string>
   <string name="text_hyphenation_label">하이픈</string>
   <string name="editing_syntax_highlight_label">문법 강조</string>
   <string name="editing_line_numbers_label">줄 번호 보이기</string>

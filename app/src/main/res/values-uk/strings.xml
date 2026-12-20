@@ -570,6 +570,8 @@
   <string name="margin_size_decrease">Зменшити поля</string>
   <string name="margin_size_label">Поля</string>
   <string name="text_justify_label">По ширині</string>
+  <string name="preference_title_search_snippets">Фрагменти тексту в пошуку</string>
+  <string name="preference_summary_search_snippets">Показувати текст статті з шуканими словами під час введення. Кожен пошук робить один додатковий мережевий запит.</string>
   <string name="text_hyphenation_label">Перенесення</string>
   <string name="editing_syntax_highlight_label">Виділення синтаксису</string>
   <string name="editing_line_numbers_label">Показати номери рядків</string>

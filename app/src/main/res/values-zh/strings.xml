@@ -593,6 +593,8 @@
   <string name="margin_size_decrease">减小边距</string>
   <string name="margin_size_label">边距</string>
   <string name="text_justify_label">两端对齐</string>
+  <string name="preference_title_search_snippets">在搜索中显示文本摘录</string>
+  <string name="preference_summary_search_snippets">输入时显示包含搜索词的条目正文。每次搜索会多发送一次网络请求。</string>
   <string name="text_hyphenation_label">断词</string>
   <string name="editing_syntax_highlight_label">语法高亮</string>
   <string name="editing_line_numbers_label">显示行号</string>

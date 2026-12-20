@@ -165,6 +165,10 @@ object Prefs {
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_text_hyphenation, true)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_text_hyphenation, value)
 
+    var isSearchSnippetsEnabled
+        get() = PrefsIoUtil.getBoolean(R.string.preference_key_search_snippets, false)
+        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_search_snippets, value)
+
     var translateLanguageCode
         get() = PrefsIoUtil.getString(R.string.preference_key_translate_language, "").orEmpty()
         set(value) = PrefsIoUtil.setString(R.string.preference_key_translate_language, value)

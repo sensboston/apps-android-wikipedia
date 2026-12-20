@@ -554,6 +554,8 @@
   <string name="margin_size_decrease">Riduci margini</string>
   <string name="margin_size_label">Margini</string>
   <string name="text_justify_label">Giustifica</string>
+  <string name="preference_title_search_snippets">Frammenti di testo nella ricerca</string>
+  <string name="preference_summary_search_snippets">Mostra il testo della voce con le parole cercate mentre scrivi. Ogni ricerca esegue una richiesta di rete in più.</string>
   <string name="text_hyphenation_label">Sillabazione</string>
   <string name="editing_syntax_highlight_label">Evidenziazione della sintassi</string>
   <string name="editing_line_numbers_label">Mostra i numeri di riga</string>

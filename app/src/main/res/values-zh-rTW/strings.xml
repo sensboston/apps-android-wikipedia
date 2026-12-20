@@ -531,6 +531,8 @@
   <string name="margin_size_decrease">減小邊距</string>
   <string name="margin_size_label">邊距</string>
   <string name="text_justify_label">兩端對齊</string>
+  <string name="preference_title_search_snippets">在搜尋中顯示文字摘錄</string>
+  <string name="preference_summary_search_snippets">輸入時顯示包含搜尋詞的條目內文。每次搜尋會多發送一次網路請求。</string>
   <string name="text_hyphenation_label">斷詞</string>
   <string name="editing_syntax_highlight_label">語法醒目標示</string>
   <string name="editing_line_numbers_label">顯示行號</string>

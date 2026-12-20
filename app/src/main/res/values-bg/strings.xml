@@ -496,6 +496,8 @@
   <string name="margin_size_decrease">Намаляване на полетата</string>
   <string name="margin_size_label">Полета</string>
   <string name="text_justify_label">Подравняване</string>
+  <string name="preference_title_search_snippets">Откъси от текста в търсенето</string>
+  <string name="preference_summary_search_snippets">Показва текст от статията с търсените думи, докато пишете. Всяко търсене прави една допълнителна мрежова заявка.</string>
   <string name="text_hyphenation_label">Сричкопренасяне</string>
   <string name="editing_syntax_highlight_label">Оцветяване на синтаксиса</string>
   <string name="editing_line_numbers_label">Показване номерата на редовете</string>

@@ -528,6 +528,8 @@
   <string name="margin_size_decrease">Zmenšit okraje</string>
   <string name="margin_size_label">Okraje</string>
   <string name="text_justify_label">Zarovnat</string>
+  <string name="preference_title_search_snippets">Úryvky textu ve vyhledávání</string>
+  <string name="preference_summary_search_snippets">Při psaní zobrazí text článku s hledanými slovy. Každé hledání vyžaduje jeden požadavek do sítě navíc.</string>
   <string name="text_hyphenation_label">Dělení</string>
   <string name="editing_syntax_highlight_label">Zvýraznění syntaxe</string>
   <string name="editing_line_numbers_label">Zobrazit čísla řádků</string>

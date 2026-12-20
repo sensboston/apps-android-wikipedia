@@ -586,6 +586,8 @@
   <string name="margin_size_decrease">余白を狭める</string>
   <string name="margin_size_label">余白</string>
   <string name="text_justify_label">両端揃え</string>
+  <string name="preference_title_search_snippets">検索でテキストの抜粋を表示</string>
+  <string name="preference_summary_search_snippets">入力中に検索語を含む記事本文を表示します。検索ごとにネットワーク要求が1回増えます。</string>
   <string name="text_hyphenation_label">ハイフネーション</string>
   <string name="editing_syntax_highlight_label">構文の強調</string>
   <string name="editing_line_numbers_label">行番号を表示</string>

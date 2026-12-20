@@ -592,6 +592,8 @@
   <string name="margin_size_decrease">Уменьшить поля</string>
   <string name="margin_size_label">Поля</string>
   <string name="text_justify_label">По ширине</string>
+  <string name="preference_title_search_snippets">Фрагменты текста в поиске</string>
+  <string name="preference_summary_search_snippets">Показывать текст статьи с искомыми словами прямо при наборе. Каждый поиск делает один дополнительный сетевой запрос.</string>
   <string name="text_hyphenation_label">Переносы</string>
   <string name="editing_syntax_highlight_label">Подсветка синтаксиса</string>
   <string name="editing_line_numbers_label">Показывать номера строк</string>

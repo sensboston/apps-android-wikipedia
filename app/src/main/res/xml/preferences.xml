@@ -66,6 +66,15 @@
             android:title="@string/preference_title_delete_local_donation_history" />
     </PreferenceCategory>
     <PreferenceCategory
+        android:key="@string/preference_category_search"
+        android:title="@string/nav_item_search">
+        <org.wikipedia.settings.SwitchPreferenceMultiLine
+            android:key="@string/preference_key_search_snippets"
+            android:defaultValue="false"
+            android:title="@string/preference_title_search_snippets"
+            android:summary="@string/preference_summary_search_snippets" />
+    </PreferenceCategory>
+    <PreferenceCategory
         android:key="@string/preference_key_semantic_search_settings_category"
         android:title="@string/preference_heading_semantic_search">
         <Preference

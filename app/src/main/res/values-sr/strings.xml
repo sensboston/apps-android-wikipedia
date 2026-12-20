@@ -496,6 +496,8 @@
   <string name="margin_size_decrease">Смањи маргине</string>
   <string name="margin_size_label">Маргине</string>
   <string name="text_justify_label">Поравнање</string>
+  <string name="preference_title_search_snippets">Одломци текста у претрази</string>
+  <string name="preference_summary_search_snippets">Приказује текст чланка са траженим речима док куцате. Свака претрага шаље један додатни мрежни захтев.</string>
   <string name="text_hyphenation_label">Преламање</string>
   <string name="text_style_title">Фонт</string>
   <string name="theme_category_reading">Читање</string>

@@ -606,6 +606,8 @@
   <string name="margin_size_decrease">Réduire les marges</string>
   <string name="margin_size_label">Marges</string>
   <string name="text_justify_label">Justifier</string>
+  <string name="preference_title_search_snippets">Extraits de texte dans la recherche</string>
+  <string name="preference_summary_search_snippets">Affiche le texte de l’article avec les mots recherchés pendant la saisie. Chaque recherche fait une requête réseau supplémentaire.</string>
   <string name="text_hyphenation_label">Coupure</string>
   <string name="editing_syntax_highlight_label">Mise en évidence de la syntaxe</string>
   <string name="editing_line_numbers_label">Afficher les numéros de ligne</string>

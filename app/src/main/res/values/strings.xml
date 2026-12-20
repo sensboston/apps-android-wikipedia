@@ -576,6 +576,8 @@
     <string name="margin_size_decrease">Decrease margin size</string>
     <string name="margin_size_label">Margin</string>
     <string name="text_justify_label">Justify</string>
+    <string name="preference_title_search_snippets">Text snippets in search</string>
+    <string name="preference_summary_search_snippets">Show article text with the search words while typing. Each search makes one extra network request.</string>
     <string name="text_hyphenation_label">Hyphenation</string>
     <string name="reading_focus_mode">Reading focus mode</string>
     <string name="reading_focus_mode_detail">Hides edit features and bottom toolbar on scroll</string>
