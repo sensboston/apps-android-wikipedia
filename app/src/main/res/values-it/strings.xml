@@ -554,12 +554,12 @@
   <string name="margin_size_decrease">Riduci margini</string>
   <string name="margin_size_label">Margini</string>
   <string name="text_justify_label">Giustifica</string>
-  <string name="preference_title_search_snippets">Frammenti di testo nella ricerca</string>
-  <string name="preference_summary_search_snippets">Mostra il testo della voce con le parole cercate mentre scrivi. Ogni ricerca esegue una richiesta di rete in più.</string>
   <string name="advanced_search_title">Ricerca avanzata</string>
+  <string name="advanced_search_words">Parole da cercare</string>
+  <string name="advanced_search_all_words">Tutte le parole</string>
   <string name="advanced_search_exact_phrase">Frase esatta</string>
   <string name="advanced_search_exclude_words">Senza queste parole</string>
-  <string name="advanced_search_any_words">Una qualsiasi di queste parole</string>
+  <string name="advanced_search_any_words">Una qualsiasi parola</string>
   <string name="advanced_search_in_title">Parole nel titolo</string>
   <string name="advanced_search_namespace">Cerca in</string>
   <string name="advanced_search_namespace_articles">Voci</string>
@@ -569,6 +569,7 @@
   <string name="advanced_search_namespace_project">Pagine di Wikipedia</string>
   <string name="advanced_search_namespace_help">Aiuto</string>
   <string name="advanced_search_namespace_all">Tutto quanto sopra</string>
+  <string name="advanced_search_namespace_articles_talk">Voci e discussioni</string>
   <string name="advanced_search_sort">Ordina per</string>
   <string name="advanced_search_sort_relevance">Pertinenza</string>
   <string name="advanced_search_sort_last_edit">Ultima modifica</string>
@@ -578,8 +579,16 @@
   <string name="advanced_search_reset">Reimposta</string>
   <string name="advanced_search_chip">Filtri: %d</string>
   <string name="advanced_search_clear">Rimuovi filtri</string>
-  <string name="preference_title_advanced_search">Ricerca avanzata</string>
-  <string name="preference_summary_advanced_search">Pulsante dei filtri nella barra di ricerca: frase esatta, parole escluse, titolo, tipo di pagina e ordinamento.</string>
+  <string name="advanced_search_result_sections">Sezioni della voce</string>
+  <string name="advanced_search_result_topics">Argomenti della discussione</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ %d altra sezione</item>
+    <item quantity="other">+ %d altre sezioni</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Immagini correlate da Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Vedi altre immagini</string>
+  <string name="advanced_search_result_expand">Espandi risultato</string>
+  <string name="advanced_search_result_collapse">Comprimi risultato</string>
   <string name="text_hyphenation_label">Sillabazione</string>
   <string name="auto_translate_section_title">Traduzione automatica</string>
   <string name="preference_title_auto_translate_language">Lingua di destinazione</string>

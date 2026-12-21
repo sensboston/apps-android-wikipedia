@@ -38,7 +38,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.BrushPainter
@@ -48,13 +47,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
-import androidx.core.text.HtmlCompat
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,6 +66,7 @@ import org.wikipedia.compose.components.error.WikiErrorClickEvents
 import org.wikipedia.compose.components.error.WikiErrorView
 import org.wikipedia.compose.extensions.toAnnotatedStringWithBoldQuery
 import org.wikipedia.compose.theme.WikipediaTheme
+import org.wikipedia.dataclient.mwapi.MwParseResponse
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.InterleaveSearchEntryCard
 import org.wikipedia.search.interleave.InterleaveSearchNoResults
@@ -121,6 +115,11 @@ fun SearchResultsScreen(
     val attributions = viewModel.attributions.collectAsState()
     val leadTexts = viewModel.leadTexts.collectAsState()
     val relevanceRatings = viewModel.relevanceRatings.collectAsState()
+    // Advanced search shows collapsible results, like on the mobile web.
+    val isAdvancedSearch = viewModel.filters.collectAsState().value.isActive
+    val expandedResults = viewModel.expandedResults.collectAsState()
+    val sections = viewModel.sections.collectAsState()
+    val relatedImages = viewModel.relatedImages.collectAsState()
     val countsPerLanguageCode = viewModel.countsPerLanguageCode
 
     val languageCode = viewModel.languageCode.collectAsState()
@@ -263,6 +262,13 @@ fun SearchResultsScreen(
                         shimmerTransition = skeletonTransition,
                         relevanceRatings = relevanceRatings,
                         onRelevanceClick = onRelevanceClick,
+                        isAdvancedSearch = isAdvancedSearch,
+                        expandedResults = expandedResults,
+                        sections = sections,
+                        onToggleExpanded = viewModel::toggleExpanded,
+                        onSectionsNeeded = viewModel::loadSections,
+                        relatedImages = relatedImages,
+                        onRelatedImagesNeeded = viewModel::loadRelatedImages,
                         onItemClick = onNavigateToTitle,
                         onItemLongClick = onItemLongClick
                     )
@@ -284,6 +290,13 @@ private fun LazyListScope.searchResultItems(
     onLeadTextNeeded: (SearchResult) -> Unit,
     shimmerTransition: InfiniteTransition,
     onRelevanceClick: (SearchResult, Boolean) -> Unit,
+    isAdvancedSearch: Boolean,
+    expandedResults: State<Set<SearchResultKey>>,
+    sections: State<Map<SearchResultKey, List<MwParseResponse.Section>>>,
+    onToggleExpanded: (SearchResult) -> Unit,
+    onSectionsNeeded: (SearchResult) -> Unit,
+    relatedImages: State<Map<SearchResultKey, RelatedImages>>,
+    onRelatedImagesNeeded: (SearchResult) -> Unit,
     onItemClick: (SearchResult, Boolean, Int, Location?) -> Unit,
     onItemLongClick: (View, SearchResult, Int) -> Unit,
 ) {
@@ -291,7 +304,32 @@ private fun LazyListScope.searchResultItems(
         count = searchResultsPage.itemCount
     ) { index ->
         searchResultsPage[index]?.let { result ->
-            if (isInterleaveSearchEnabled && result.type in INTERLEAVED_RESULT_TYPES) {
+            if (isAdvancedSearch && result.type == SearchResult.SearchResultType.FULL_TEXT) {
+                val key = result.searchResultKey
+                val isExpanded = key in expandedResults.value
+                if (isExpanded) {
+                    LaunchedEffect(key) {
+                        onSectionsNeeded(result)
+                        onRelatedImagesNeeded(result)
+                    }
+                }
+                AdvancedSearchResultItem(
+                    modifier = Modifier
+                        .testTag("$SEARCH_LIST_TAG$index"),
+                    searchResult = result,
+                    searchTerm = searchTerm,
+                    isExpanded = isExpanded,
+                    sections = sections.value[key],
+                    relatedImages = relatedImages.value[key],
+                    onToggleExpanded = { onToggleExpanded(result) },
+                    onItemClick = { clicked ->
+                        onItemClick(clicked, false, index, clicked.location)
+                    },
+                    onItemLongClick = { view ->
+                        onItemLongClick(view, result, index)
+                    }
+                )
+            } else if (isInterleaveSearchEnabled && result.type in INTERLEAVED_RESULT_TYPES) {
                 LaunchedEffect(result.searchResultKey) {
                     onAttributionNeeded(result)
                 }
@@ -445,28 +483,6 @@ fun SearchResultPageItem(
                         )
                     }
                 }
-
-                // Text snippet from full-text search, with matched words highlighted.
-                val snippet = searchResultPage.snippet
-                if (Prefs.isSearchSnippetsEnabled && !snippet.isNullOrBlank()) {
-                    val highlightColor = WikipediaTheme.colors.primaryColor
-                    val snippetText = remember(snippet, highlightColor) {
-                        snippetToAnnotatedString(snippet, highlightColor)
-                    }
-                    if (snippetText.isNotBlank()) {
-                        Text(
-                            modifier = Modifier
-                                .padding(top = 4.dp),
-                            text = snippetText,
-                            color = WikipediaTheme.colors.secondaryColor,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontSize = 13.sp
-                            ),
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
             }
 
             Row(
@@ -516,25 +532,5 @@ fun SearchResultPageItem(
                 .fillMaxWidth()
                 .size(0.dp)
         )
-    }
-}
-
-private val SEARCH_MATCH_REGEX = Regex("<span class=\"searchmatch\">(.*?)</span>", RegexOption.DOT_MATCHES_ALL)
-
-// Converts a MediaWiki search snippet (HTML with <span class="searchmatch">) into
-// an AnnotatedString where matched words are bold and colored.
-private fun snippetToAnnotatedString(html: String, highlightColor: Color): AnnotatedString {
-    fun plain(part: String): String =
-        HtmlCompat.fromHtml(part, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().replace(Regex("\\s+"), " ")
-    return buildAnnotatedString {
-        var last = 0
-        SEARCH_MATCH_REGEX.findAll(html).forEach { m ->
-            append(plain(html.substring(last, m.range.first)))
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = highlightColor)) {
-                append(plain(m.groupValues[1]))
-            }
-            last = m.range.last + 1
-        }
-        append(plain(html.substring(last)))
     }
 }

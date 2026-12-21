@@ -91,9 +91,10 @@ interface Service {
     ): Response<MwQueryResponse>
 
     // Full-text search for the advanced search filters: the namespace and the sort order are parameters here.
+    // The Wikidata item is used for the related Commons images of an expanded result.
     @GET(
         MW_API_PREFIX + "action=query&converttitles=" +
-                "&ppprop=mainpage|disambiguation" +
+                "&ppprop=mainpage|disambiguation|wikibase_item" +
                 "&generator=search&gsrwhat=text" +
                 "&inprop=varianttitles|displaytitle" +
                 "&gsrinfo=&gsrprop=redirecttitle|snippet|sectiontitle&piprop=thumbnail&pilicense=any&pithumbsize=" +
@@ -107,6 +108,15 @@ interface Service {
         @Query("gsrsort") sort: String?,
         @Query("prop", encoded = true) prop: String = FULL_TEXT_SEARCH_PROPS
     ): Response<MwQueryResponse>
+
+    // Related images of an expanded advanced search result, the same query as the mobile web uses.
+    @GET(
+        MW_API_PREFIX + "action=query&generator=search&gsrnamespace=6&gsrlimit=7" +
+                "&prop=imageinfo&iiprop=url&iiurlwidth=400"
+    )
+    suspend fun relatedCommonsImages(
+        @Query("gsrsearch") searchTerm: String
+    ): MwQueryResponse
 
     @GET(MW_API_PREFIX + "action=query&list=allusers&auwitheditsonly=1")
     suspend fun prefixSearchUsers(
@@ -218,6 +228,10 @@ interface Service {
 
     @GET(MW_API_PREFIX + "action=query&meta=siteinfo&siprop=general|magicwords")
     suspend fun getSiteInfoWithMagicWords(): MwQueryResponse
+
+    // Table of contents of a page, for the section chips of an expanded advanced search result.
+    @GET(MW_API_PREFIX + "action=parse&prop=sections&redirects=1")
+    suspend fun getPageSections(@Query("page") pageTitle: String): MwParseResponse
 
     @GET(MW_API_PREFIX + "action=parse&prop=text&mobileformat=1")
     suspend fun parsePage(@Query("page") pageTitle: String): MwParseResponse

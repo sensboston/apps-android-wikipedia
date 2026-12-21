@@ -37,6 +37,7 @@ import org.wikipedia.WikipediaApp
 import org.wikipedia.analytics.eventplatform.EventPlatformClient
 import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
+import org.wikipedia.dataclient.mwapi.MwParseResponse
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
 import org.wikipedia.dataclient.restbase.Attribution
 import org.wikipedia.search.interleave.InterleaveListInfo
@@ -48,6 +49,7 @@ import org.wikipedia.search.interleave.needsLeadText
 import org.wikipedia.search.interleave.searchResultKey
 import org.wikipedia.settings.Prefs
 import org.wikipedia.settings.RemoteConfig
+import org.wikipedia.util.log.L
 
 class SearchResultsViewModel : ViewModel() {
     private val interleaveSearchAbTest = InterleaveSearchAbTest()
@@ -117,6 +119,19 @@ class SearchResultsViewModel : ViewModel() {
     private val _relevanceRatings = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
     val relevanceRatings = _relevanceRatings.asStateFlow()
 
+    // Advanced search results are collapsed like on the mobile web; this is the one the user expanded.
+    // Like on the mobile web, only one is expanded at a time. A new search collapses it again.
+    private val _expandedResults = MutableStateFlow<Set<SearchResultKey>>(emptySet())
+    val expandedResults = _expandedResults.asStateFlow()
+    // Table of contents of the expanded results, loaded on the first expand.
+    private val _sections = MutableStateFlow<Map<SearchResultKey, List<MwParseResponse.Section>>>(emptyMap())
+    val sections = _sections.asStateFlow()
+    private val requestedSections = mutableSetOf<SearchResultKey>()
+    // Related Commons images of the expanded results, loaded on the first expand.
+    private val _relatedImages = MutableStateFlow<Map<SearchResultKey, RelatedImages>>(emptyMap())
+    val relatedImages = _relatedImages.asStateFlow()
+    private val requestedRelatedImages = mutableSetOf<SearchResultKey>()
+
     // Checking the experiment enrolls the user, so it waits for the invoke source and skips the sources outside the experiment.
     private val languageCodeWithInterleaveSearchEnabled = combine(
         _languageCode,
@@ -161,6 +176,7 @@ class SearchResultsViewModel : ViewModel() {
                 _searchTermForLogging.emit(term)
             }
             searchStartMillis = System.currentTimeMillis()
+            _expandedResults.value = emptySet()
             // Left without an end of the list, so the empty state does not show while the first search term is still debounced.
             // With filters set, the query is built from them, and it can be searched even with no typed term.
             val searchQuery = if (filters.isActive) filters.buildQuery(term) else term
@@ -238,6 +254,52 @@ class SearchResultsViewModel : ViewModel() {
             requestScrollToTop()
         }
         _filters.value = filters
+    }
+
+    fun toggleExpanded(result: SearchResult) {
+        val key = result.searchResultKey
+        _expandedResults.update { if (key in it) emptySet() else setOf(key) }
+    }
+
+    fun loadRelatedImages(result: SearchResult) {
+        val qid = result.wikiBaseItem
+        val key = result.searchResultKey
+        if (qid.isNullOrEmpty() || !requestedRelatedImages.add(key)) {
+            return
+        }
+        viewModelScope.launch {
+            val images = try {
+                RelatedImages.load(qid, result.pageTitle.thumbUrl)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                L.w(e)
+                // Allow another try on the next expand.
+                requestedRelatedImages.remove(key)
+                return@launch
+            }
+            _relatedImages.update { it + (key to images) }
+        }
+    }
+
+    fun loadSections(result: SearchResult) {
+        val key = result.searchResultKey
+        if (!requestedSections.add(key)) {
+            return
+        }
+        viewModelScope.launch {
+            val sections = try {
+                ServiceFactory.get(result.pageTitle.wikiSite).getPageSections(result.pageTitle.prefixedText).sections
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                L.w(e)
+                // Allow another try on the next expand.
+                requestedSections.remove(key)
+                emptyList()
+            }
+            _sections.update { it + (key to sections) }
+        }
     }
 
     fun refreshSearchResults() {

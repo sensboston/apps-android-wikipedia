@@ -531,9 +531,9 @@
   <string name="margin_size_decrease">減小邊距</string>
   <string name="margin_size_label">邊距</string>
   <string name="text_justify_label">兩端對齊</string>
-  <string name="preference_title_search_snippets">在搜尋中顯示文字摘錄</string>
-  <string name="preference_summary_search_snippets">輸入時顯示包含搜尋詞的條目內文。每次搜尋會多發送一次網路請求。</string>
   <string name="advanced_search_title">進階搜尋</string>
+  <string name="advanced_search_words">搜尋詞</string>
+  <string name="advanced_search_all_words">包含所有詞</string>
   <string name="advanced_search_exact_phrase">完全符合的詞組</string>
   <string name="advanced_search_exclude_words">不含這些詞</string>
   <string name="advanced_search_any_words">包含任一個詞</string>
@@ -546,6 +546,7 @@
   <string name="advanced_search_namespace_project">維基百科頁面</string>
   <string name="advanced_search_namespace_help">說明</string>
   <string name="advanced_search_namespace_all">以上全部</string>
+  <string name="advanced_search_namespace_articles_talk">條目和討論頁</string>
   <string name="advanced_search_sort">排序方式</string>
   <string name="advanced_search_sort_relevance">相關性</string>
   <string name="advanced_search_sort_last_edit">最近編輯</string>
@@ -555,8 +556,15 @@
   <string name="advanced_search_reset">重設</string>
   <string name="advanced_search_chip">篩選：%d</string>
   <string name="advanced_search_clear">清除篩選</string>
-  <string name="preference_title_advanced_search">進階搜尋</string>
-  <string name="preference_summary_advanced_search">在搜尋列顯示篩選按鈕：完全符合的詞組、排除的詞、標題、頁面類型和排序。</string>
+  <string name="advanced_search_result_sections">條目章節</string>
+  <string name="advanced_search_result_topics">討論話題</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="other">+ 還有 %d 個章節</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">來自維基共享資源的相關圖片</string>
+  <string name="advanced_search_result_more_images">檢視更多圖片</string>
+  <string name="advanced_search_result_expand">展開結果</string>
+  <string name="advanced_search_result_collapse">收合結果</string>
   <string name="text_hyphenation_label">斷詞</string>
   <string name="auto_translate_section_title">自動翻譯</string>
   <string name="preference_title_auto_translate_language">目標語言</string>

@@ -607,12 +607,12 @@
   <string name="margin_size_decrease">Réduire les marges</string>
   <string name="margin_size_label">Marges</string>
   <string name="text_justify_label">Justifier</string>
-  <string name="preference_title_search_snippets">Extraits de texte dans la recherche</string>
-  <string name="preference_summary_search_snippets">Affiche le texte de l’article avec les mots recherchés pendant la saisie. Chaque recherche fait une requête réseau supplémentaire.</string>
   <string name="advanced_search_title">Recherche avancée</string>
+  <string name="advanced_search_words">Mots recherchés</string>
+  <string name="advanced_search_all_words">Tous les mots</string>
   <string name="advanced_search_exact_phrase">Expression exacte</string>
   <string name="advanced_search_exclude_words">Sans ces mots</string>
-  <string name="advanced_search_any_words">N\'importe lequel de ces mots</string>
+  <string name="advanced_search_any_words">N\'importe quel mot</string>
   <string name="advanced_search_in_title">Mots dans le titre</string>
   <string name="advanced_search_namespace">Rechercher dans</string>
   <string name="advanced_search_namespace_articles">Articles</string>
@@ -622,6 +622,7 @@
   <string name="advanced_search_namespace_project">Pages Wikipédia</string>
   <string name="advanced_search_namespace_help">Aide</string>
   <string name="advanced_search_namespace_all">Tout ce qui précède</string>
+  <string name="advanced_search_namespace_articles_talk">Articles et discussions</string>
   <string name="advanced_search_sort">Trier par</string>
   <string name="advanced_search_sort_relevance">Pertinence</string>
   <string name="advanced_search_sort_last_edit">Dernière modification</string>
@@ -631,8 +632,16 @@
   <string name="advanced_search_reset">Réinitialiser</string>
   <string name="advanced_search_chip">Filtres : %d</string>
   <string name="advanced_search_clear">Effacer les filtres</string>
-  <string name="preference_title_advanced_search">Recherche avancée</string>
-  <string name="preference_summary_advanced_search">Bouton de filtres dans la barre de recherche : expression exacte, mots exclus, titre, type de page et tri.</string>
+  <string name="advanced_search_result_sections">Sections de l’article</string>
+  <string name="advanced_search_result_topics">Sujets de la discussion</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ %d autre section</item>
+    <item quantity="other">+ %d autres sections</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Images liées provenant de Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Voir plus d’images</string>
+  <string name="advanced_search_result_expand">Développer le résultat</string>
+  <string name="advanced_search_result_collapse">Réduire le résultat</string>
   <string name="text_hyphenation_label">Coupure</string>
   <string name="auto_translate_section_title">Traduction automatique</string>
   <string name="preference_title_auto_translate_language">Langue cible</string>

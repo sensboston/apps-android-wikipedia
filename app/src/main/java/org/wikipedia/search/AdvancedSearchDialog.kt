@@ -8,6 +8,7 @@ import android.view.WindowManager
 import android.widget.ArrayAdapter
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
@@ -47,10 +48,12 @@ class AdvancedSearchDialog : ExtendedBottomSheetDialogFragment(startExpanded = t
 
         setUpDropdowns()
 
-        listOf(binding.advancedSearchExactPhrase, binding.advancedSearchExcludeWords, binding.advancedSearchAnyWords,
-            binding.advancedSearchInTitle).forEach {
+        listOf(binding.advancedSearchWords, binding.advancedSearchExcludeWords, binding.advancedSearchInTitle).forEach {
             it.doAfterTextChanged { updatePreview() }
         }
+        binding.advancedSearchWordsMode.setOnCheckedChangeListener { _, _ -> updatePreview() }
+        binding.advancedSearchWords.doAfterTextChanged { updateWordsModeVisibility() }
+        updateWordsModeVisibility()
 
         binding.advancedSearchReset.setOnClickListener {
             showFilters(SearchFilters())
@@ -58,7 +61,7 @@ class AdvancedSearchDialog : ExtendedBottomSheetDialogFragment(startExpanded = t
             updatePreview()
         }
         binding.advancedSearchApply.setOnClickListener {
-            FragmentUtil.getCallback(this, Callback::class.java)?.onSearchFiltersChanged(readFilters())
+            FragmentUtil.getCallback(this, Callback::class.java)?.onSearchFiltersChanged(readFilters().copy(isApplied = true))
             dismiss()
         }
 
@@ -92,9 +95,13 @@ class AdvancedSearchDialog : ExtendedBottomSheetDialogFragment(startExpanded = t
     }
 
     private fun showFilters(filters: SearchFilters) {
-        binding.advancedSearchExactPhrase.setText(filters.exactPhrase)
+        binding.advancedSearchWords.setText(filters.words)
+        binding.advancedSearchWordsMode.check(when (filters.wordsMode) {
+            SearchFilters.WordsMode.ALL -> R.id.advanced_search_words_all
+            SearchFilters.WordsMode.EXACT -> R.id.advanced_search_words_exact
+            SearchFilters.WordsMode.ANY -> R.id.advanced_search_words_any
+        })
         binding.advancedSearchExcludeWords.setText(filters.excludeWords)
-        binding.advancedSearchAnyWords.setText(filters.anyWords)
         binding.advancedSearchInTitle.setText(filters.inTitle)
         selectedNamespace = filters.namespace
         selectedSort = filters.sort
@@ -123,13 +130,23 @@ class AdvancedSearchDialog : ExtendedBottomSheetDialogFragment(startExpanded = t
 
     private fun readFilters(): SearchFilters {
         return SearchFilters(
-            exactPhrase = binding.advancedSearchExactPhrase.text?.toString()?.trim().orEmpty(),
+            words = binding.advancedSearchWords.text?.toString()?.trim().orEmpty(),
+            wordsMode = when (binding.advancedSearchWordsMode.checkedRadioButtonId) {
+                R.id.advanced_search_words_exact -> SearchFilters.WordsMode.EXACT
+                R.id.advanced_search_words_any -> SearchFilters.WordsMode.ANY
+                else -> SearchFilters.WordsMode.ALL
+            },
             excludeWords = binding.advancedSearchExcludeWords.text?.toString()?.trim().orEmpty(),
-            anyWords = binding.advancedSearchAnyWords.text?.toString()?.trim().orEmpty(),
             inTitle = binding.advancedSearchInTitle.text?.toString()?.trim().orEmpty(),
             namespace = selectedNamespace,
             sort = selectedSort
         )
+    }
+
+    // With a single word there is nothing to choose, so the radio buttons are shown only for two words or more.
+    // The checked button stays as it is while they are hidden.
+    private fun updateWordsModeVisibility() {
+        binding.advancedSearchWordsMode.isVisible = readFilters().hasSeveralWords
     }
 
     private fun updatePreview() {

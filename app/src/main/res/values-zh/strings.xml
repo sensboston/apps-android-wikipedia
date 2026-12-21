@@ -593,9 +593,9 @@
   <string name="margin_size_decrease">减小边距</string>
   <string name="margin_size_label">边距</string>
   <string name="text_justify_label">两端对齐</string>
-  <string name="preference_title_search_snippets">在搜索中显示文本摘录</string>
-  <string name="preference_summary_search_snippets">输入时显示包含搜索词的条目正文。每次搜索会多发送一次网络请求。</string>
   <string name="advanced_search_title">高级搜索</string>
+  <string name="advanced_search_words">搜索词</string>
+  <string name="advanced_search_all_words">包含所有词</string>
   <string name="advanced_search_exact_phrase">精确短语</string>
   <string name="advanced_search_exclude_words">不含这些词</string>
   <string name="advanced_search_any_words">包含任意一个词</string>
@@ -608,6 +608,7 @@
   <string name="advanced_search_namespace_project">维基百科页面</string>
   <string name="advanced_search_namespace_help">帮助</string>
   <string name="advanced_search_namespace_all">以上全部</string>
+  <string name="advanced_search_namespace_articles_talk">条目和讨论页</string>
   <string name="advanced_search_sort">排序方式</string>
   <string name="advanced_search_sort_relevance">相关性</string>
   <string name="advanced_search_sort_last_edit">最近编辑</string>
@@ -617,8 +618,15 @@
   <string name="advanced_search_reset">重置</string>
   <string name="advanced_search_chip">筛选：%d</string>
   <string name="advanced_search_clear">清除筛选</string>
-  <string name="preference_title_advanced_search">高级搜索</string>
-  <string name="preference_summary_advanced_search">在搜索栏显示筛选按钮：精确短语、排除的词、标题、页面类型和排序。</string>
+  <string name="advanced_search_result_sections">条目章节</string>
+  <string name="advanced_search_result_topics">讨论话题</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="other">+ 还有 %d 个章节</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">来自维基共享资源的相关图片</string>
+  <string name="advanced_search_result_more_images">查看更多图片</string>
+  <string name="advanced_search_result_expand">展开结果</string>
+  <string name="advanced_search_result_collapse">收起结果</string>
   <string name="text_hyphenation_label">断词</string>
   <string name="auto_translate_section_title">自动翻译</string>
   <string name="preference_title_auto_translate_language">目标语言</string>

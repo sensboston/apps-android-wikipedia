@@ -518,12 +518,12 @@
   <string name="margin_size_decrease">Zmanjšaj robove</string>
   <string name="margin_size_label">Robovi</string>
   <string name="text_justify_label">Poravnaj</string>
-  <string name="preference_title_search_snippets">Odlomki besedila pri iskanju</string>
-  <string name="preference_summary_search_snippets">Med tipkanjem prikaže besedilo članka z iskanimi besedami. Vsako iskanje pošlje eno dodatno omrežno zahtevo.</string>
   <string name="advanced_search_title">Napredno iskanje</string>
+  <string name="advanced_search_words">Iskane besede</string>
+  <string name="advanced_search_all_words">Vse besede</string>
   <string name="advanced_search_exact_phrase">Natančna fraza</string>
   <string name="advanced_search_exclude_words">Brez teh besed</string>
-  <string name="advanced_search_any_words">Katera koli od teh besed</string>
+  <string name="advanced_search_any_words">Katera koli beseda</string>
   <string name="advanced_search_in_title">Besede v naslovu</string>
   <string name="advanced_search_namespace">Išči v</string>
   <string name="advanced_search_namespace_articles">Članki</string>
@@ -533,6 +533,7 @@
   <string name="advanced_search_namespace_project">Strani Wikipedije</string>
   <string name="advanced_search_namespace_help">Pomoč</string>
   <string name="advanced_search_namespace_all">Vse našteto</string>
+  <string name="advanced_search_namespace_articles_talk">Članki in pogovori</string>
   <string name="advanced_search_sort">Razvrsti po</string>
   <string name="advanced_search_sort_relevance">Ustreznosti</string>
   <string name="advanced_search_sort_last_edit">Zadnjem urejanju</string>
@@ -542,8 +543,18 @@
   <string name="advanced_search_reset">Ponastavi</string>
   <string name="advanced_search_chip">Filtri: %d</string>
   <string name="advanced_search_clear">Počisti filtre</string>
-  <string name="preference_title_advanced_search">Napredno iskanje</string>
-  <string name="preference_summary_advanced_search">Gumb za filtre v vrstici za iskanje: natančna fraza, izključene besede, naslov, vrsta strani in razvrščanje.</string>
+  <string name="advanced_search_result_sections">Razdelki v članku</string>
+  <string name="advanced_search_result_topics">Teme pogovora</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ %d razdelek</item>
+    <item quantity="two">+ %d razdelka</item>
+    <item quantity="few">+ %d razdelki</item>
+    <item quantity="other">+ %d razdelkov</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Sorodne slike iz Wikimedijine zbirke</string>
+  <string name="advanced_search_result_more_images">Ogled več slik</string>
+  <string name="advanced_search_result_expand">Razširi rezultat</string>
+  <string name="advanced_search_result_collapse">Strni rezultat</string>
   <string name="text_hyphenation_label">Deljenje</string>
   <string name="auto_translate_section_title">Samodejni prevod</string>
   <string name="preference_title_auto_translate_language">Ciljni jezik</string>

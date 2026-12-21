@@ -53,14 +53,14 @@
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/advanced_search_exact_phrase_layout"
+            android:id="@+id/advanced_search_words_layout"
             style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/advanced_search_exact_phrase">
+            android:hint="@string/advanced_search_words">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/advanced_search_exact_phrase"
+                android:id="@+id/advanced_search_words"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionNext|flagNoExtractUi"
@@ -70,6 +70,42 @@
                 android:textSize="15sp" />
 
         </com.google.android.material.textfield.TextInputLayout>
+
+        <RadioGroup
+            android:id="@+id/advanced_search_words_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/advanced_search_words_all"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:text="@string/advanced_search_all_words"
+                android:textColor="?attr/primary_color"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/advanced_search_words_exact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:text="@string/advanced_search_exact_phrase"
+                android:textColor="?attr/primary_color"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/advanced_search_words_any"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:text="@string/advanced_search_any_words"
+                android:textColor="?attr/primary_color"
+                android:textSize="15sp" />
+
+        </RadioGroup>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/advanced_search_exclude_words_layout"
             style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
@@ -80,26 +116,6 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/advanced_search_exclude_words"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:imeOptions="actionNext|flagNoExtractUi"
-                android:inputType="text"
-                android:maxLines="1"
-                android:textColor="?attr/primary_color"
-                android:textSize="15sp" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/advanced_search_any_words_layout"
-            style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:hint="@string/advanced_search_any_words">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/advanced_search_any_words"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionNext|flagNoExtractUi"

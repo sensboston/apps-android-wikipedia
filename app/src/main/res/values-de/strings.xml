@@ -581,12 +581,12 @@
   <string name="margin_size_decrease">Ränder verkleinern</string>
   <string name="margin_size_label">Ränder</string>
   <string name="text_justify_label">Blocksatz</string>
-  <string name="preference_title_search_snippets">Textausschnitte in der Suche</string>
-  <string name="preference_summary_search_snippets">Zeigt beim Tippen Artikeltext mit den Suchwörtern. Jede Suche sendet eine zusätzliche Netzwerkanfrage.</string>
   <string name="advanced_search_title">Erweiterte Suche</string>
+  <string name="advanced_search_words">Suchwörter</string>
+  <string name="advanced_search_all_words">Alle Wörter</string>
   <string name="advanced_search_exact_phrase">Genauer Wortlaut</string>
   <string name="advanced_search_exclude_words">Ohne diese Wörter</string>
-  <string name="advanced_search_any_words">Eines dieser Wörter</string>
+  <string name="advanced_search_any_words">Eines der Wörter</string>
   <string name="advanced_search_in_title">Wörter im Titel</string>
   <string name="advanced_search_namespace">Suchen in</string>
   <string name="advanced_search_namespace_articles">Artikel</string>
@@ -596,6 +596,7 @@
   <string name="advanced_search_namespace_project">Wikipedia-Seiten</string>
   <string name="advanced_search_namespace_help">Hilfeseiten</string>
   <string name="advanced_search_namespace_all">Alle oben genannten</string>
+  <string name="advanced_search_namespace_articles_talk">Artikel und Diskussionen</string>
   <string name="advanced_search_sort">Sortieren nach</string>
   <string name="advanced_search_sort_relevance">Relevanz</string>
   <string name="advanced_search_sort_last_edit">Letzter Bearbeitung</string>
@@ -605,8 +606,16 @@
   <string name="advanced_search_reset">Zurücksetzen</string>
   <string name="advanced_search_chip">Filter: %d</string>
   <string name="advanced_search_clear">Filter entfernen</string>
-  <string name="preference_title_advanced_search">Erweiterte Suche</string>
-  <string name="preference_summary_advanced_search">Filter-Schaltfläche in der Suchleiste: genauer Wortlaut, ausgeschlossene Wörter, Titel, Seitentyp und Sortierung.</string>
+  <string name="advanced_search_result_sections">Abschnitte im Artikel</string>
+  <string name="advanced_search_result_topics">Themen der Diskussion</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ %d weiterer Abschnitt</item>
+    <item quantity="other">+ %d weitere Abschnitte</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Ähnliche Bilder aus Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Weitere Bilder ansehen</string>
+  <string name="advanced_search_result_expand">Ergebnis ausklappen</string>
+  <string name="advanced_search_result_collapse">Ergebnis einklappen</string>
   <string name="text_hyphenation_label">Silbentrennung</string>
   <string name="auto_translate_section_title">Automatische Übersetzung</string>
   <string name="preference_title_auto_translate_language">Zielsprache</string>

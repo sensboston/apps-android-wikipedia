@@ -528,12 +528,12 @@
   <string name="margin_size_decrease">Zmenšit okraje</string>
   <string name="margin_size_label">Okraje</string>
   <string name="text_justify_label">Zarovnat</string>
-  <string name="preference_title_search_snippets">Úryvky textu ve vyhledávání</string>
-  <string name="preference_summary_search_snippets">Při psaní zobrazí text článku s hledanými slovy. Každé hledání vyžaduje jeden požadavek do sítě navíc.</string>
   <string name="advanced_search_title">Rozšířené hledání</string>
+  <string name="advanced_search_words">Hledaná slova</string>
+  <string name="advanced_search_all_words">Všechna slova</string>
   <string name="advanced_search_exact_phrase">Přesná fráze</string>
   <string name="advanced_search_exclude_words">Bez těchto slov</string>
-  <string name="advanced_search_any_words">Kterékoli z těchto slov</string>
+  <string name="advanced_search_any_words">Kterékoli slovo</string>
   <string name="advanced_search_in_title">Slova v názvu</string>
   <string name="advanced_search_namespace">Hledat v</string>
   <string name="advanced_search_namespace_articles">Články</string>
@@ -543,6 +543,7 @@
   <string name="advanced_search_namespace_project">Stránky Wikipedie</string>
   <string name="advanced_search_namespace_help">Nápověda</string>
   <string name="advanced_search_namespace_all">Vše uvedené</string>
+  <string name="advanced_search_namespace_articles_talk">Články a diskuse</string>
   <string name="advanced_search_sort">Řadit podle</string>
   <string name="advanced_search_sort_relevance">Relevance</string>
   <string name="advanced_search_sort_last_edit">Poslední úpravy</string>
@@ -552,8 +553,18 @@
   <string name="advanced_search_reset">Vymazat</string>
   <string name="advanced_search_chip">Filtry: %d</string>
   <string name="advanced_search_clear">Zrušit filtry</string>
-  <string name="preference_title_advanced_search">Rozšířené hledání</string>
-  <string name="preference_summary_advanced_search">Tlačítko filtrů v řádku hledání: přesná fráze, vyloučená slova, název, typ stránek a řazení.</string>
+  <string name="advanced_search_result_sections">Oddíly článku</string>
+  <string name="advanced_search_result_topics">Témata diskuse</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ další %d oddíl</item>
+    <item quantity="few">+ další %d oddíly</item>
+    <item quantity="many">+ dalších %d oddílu</item>
+    <item quantity="other">+ dalších %d oddílů</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Související obrázky z Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Zobrazit další obrázky</string>
+  <string name="advanced_search_result_expand">Rozbalit výsledek</string>
+  <string name="advanced_search_result_collapse">Sbalit výsledek</string>
   <string name="text_hyphenation_label">Dělení</string>
   <string name="auto_translate_section_title">Automatický překlad</string>
   <string name="preference_title_auto_translate_language">Cílový jazyk</string>

@@ -411,12 +411,12 @@
   <string name="margin_size_decrease">Smanji margine</string>
   <string name="margin_size_label">Margine</string>
   <string name="text_justify_label">Poravnanje</string>
-  <string name="preference_title_search_snippets">Isječci teksta u pretrazi</string>
-  <string name="preference_summary_search_snippets">Prikazuje tekst članka s traženim riječima dok kucate. Svaka pretraga šalje jedan dodatni mrežni zahtjev.</string>
   <string name="advanced_search_title">Napredna pretraga</string>
+  <string name="advanced_search_words">Riječi za pretragu</string>
+  <string name="advanced_search_all_words">Sve riječi</string>
   <string name="advanced_search_exact_phrase">Tačna fraza</string>
   <string name="advanced_search_exclude_words">Bez ovih riječi</string>
-  <string name="advanced_search_any_words">Bilo koja od ovih riječi</string>
+  <string name="advanced_search_any_words">Bilo koja riječ</string>
   <string name="advanced_search_in_title">Riječi u naslovu</string>
   <string name="advanced_search_namespace">Pretraži u</string>
   <string name="advanced_search_namespace_articles">Članci</string>
@@ -426,6 +426,7 @@
   <string name="advanced_search_namespace_project">Stranice Wikipedije</string>
   <string name="advanced_search_namespace_help">Pomoć</string>
   <string name="advanced_search_namespace_all">Sve navedeno</string>
+  <string name="advanced_search_namespace_articles_talk">Članci i razgovori</string>
   <string name="advanced_search_sort">Poredaj po</string>
   <string name="advanced_search_sort_relevance">Relevantnosti</string>
   <string name="advanced_search_sort_last_edit">Posljednjoj izmjeni</string>
@@ -435,8 +436,17 @@
   <string name="advanced_search_reset">Poništi</string>
   <string name="advanced_search_chip">Filteri: %d</string>
   <string name="advanced_search_clear">Obriši filtere</string>
-  <string name="preference_title_advanced_search">Napredna pretraga</string>
-  <string name="preference_summary_advanced_search">Dugme za filtere u traci za pretragu: tačna fraza, isključene riječi, naslov, vrsta stranica i redoslijed.</string>
+  <string name="advanced_search_result_sections">Odjeljci u članku</string>
+  <string name="advanced_search_result_topics">Teme razgovora</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ još %d odjeljak</item>
+    <item quantity="few">+ još %d odjeljka</item>
+    <item quantity="other">+ još %d odjeljaka</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Slike sa Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Prikaži još slika</string>
+  <string name="advanced_search_result_expand">Proširi rezultat</string>
+  <string name="advanced_search_result_collapse">Skupi rezultat</string>
   <string name="text_hyphenation_label">Rastavljanje</string>
   <string name="auto_translate_section_title">Automatski prijevod</string>
   <string name="preference_title_auto_translate_language">Ciljni jezik</string>

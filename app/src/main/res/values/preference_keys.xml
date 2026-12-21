@@ -242,9 +242,9 @@
     <string name="preference_key_notifications_experiment_weekly_most_read_dev_trigger_time" translatable="false">notificationsExperimentWeeklyMostReadDevTriggerTime</string>
     <string name="preference_key_margin_size_multiplier">marginSizeMultiplier</string>
     <string name="preference_key_text_justify">textJustify</string>
-    <string name="preference_key_search_snippets">searchSnippets</string>
-    <string name="preference_key_advanced_search">advancedSearch</string>
-    <string name="preference_category_search" translatable="false">searchCategory</string>
+    <string name="preference_key_advanced_search_words_mode" translatable="false">advancedSearchWordsMode</string>
+    <string name="preference_key_advanced_search_namespace" translatable="false">advancedSearchNamespace</string>
+    <string name="preference_key_advanced_search_sort" translatable="false">advancedSearchSort</string>
     <string name="preference_key_text_hyphenation">textHyphenation</string>
     <string name="preference_key_translate_language">translateLanguage</string>
     <string name="preference_key_googtrans_cookies_cleared">googtransCookiesCleared</string>

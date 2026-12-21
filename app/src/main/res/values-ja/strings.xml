@@ -589,9 +589,9 @@
   <string name="margin_size_decrease">余白を狭める</string>
   <string name="margin_size_label">余白</string>
   <string name="text_justify_label">両端揃え</string>
-  <string name="preference_title_search_snippets">検索でテキストの抜粋を表示</string>
-  <string name="preference_summary_search_snippets">入力中に検索語を含む記事本文を表示します。検索ごとにネットワーク要求が1回増えます。</string>
   <string name="advanced_search_title">詳細検索</string>
+  <string name="advanced_search_words">検索語</string>
+  <string name="advanced_search_all_words">すべての語</string>
   <string name="advanced_search_exact_phrase">完全一致のフレーズ</string>
   <string name="advanced_search_exclude_words">含めない語</string>
   <string name="advanced_search_any_words">いずれかの語</string>
@@ -604,6 +604,7 @@
   <string name="advanced_search_namespace_project">ウィキペディアのページ</string>
   <string name="advanced_search_namespace_help">ヘルプ</string>
   <string name="advanced_search_namespace_all">上記すべて</string>
+  <string name="advanced_search_namespace_articles_talk">記事とノート</string>
   <string name="advanced_search_sort">並べ替え</string>
   <string name="advanced_search_sort_relevance">関連度</string>
   <string name="advanced_search_sort_last_edit">最終更新</string>
@@ -613,8 +614,15 @@
   <string name="advanced_search_reset">リセット</string>
   <string name="advanced_search_chip">フィルター: %d</string>
   <string name="advanced_search_clear">フィルターを解除</string>
-  <string name="preference_title_advanced_search">詳細検索</string>
-  <string name="preference_summary_advanced_search">検索バーにフィルターボタンを表示: 完全一致のフレーズ、除外語、タイトル、ページの種類、並べ替え。</string>
+  <string name="advanced_search_result_sections">記事のセクション</string>
+  <string name="advanced_search_result_topics">ノートの話題</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="other">+ さらに %d 個のセクション</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">コモンズからの関連画像</string>
+  <string name="advanced_search_result_more_images">もっと画像を見る</string>
+  <string name="advanced_search_result_expand">結果を展開</string>
+  <string name="advanced_search_result_collapse">結果を折りたたむ</string>
   <string name="text_hyphenation_label">ハイフネーション</string>
   <string name="auto_translate_section_title">自動翻訳</string>
   <string name="preference_title_auto_translate_language">翻訳先の言語</string>

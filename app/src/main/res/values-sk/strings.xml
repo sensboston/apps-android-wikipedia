@@ -566,12 +566,12 @@
   <string name="margin_size_decrease">Zmenšiť okraje</string>
   <string name="margin_size_label">Okraje</string>
   <string name="text_justify_label">Zarovnať</string>
-  <string name="preference_title_search_snippets">Úryvky textu vo vyhľadávaní</string>
-  <string name="preference_summary_search_snippets">Pri písaní zobrazí text článku s hľadanými slovami. Každé hľadanie odošle jednu požiadavku do siete navyše.</string>
   <string name="advanced_search_title">Rozšírené vyhľadávanie</string>
+  <string name="advanced_search_words">Hľadané slová</string>
+  <string name="advanced_search_all_words">Všetky slová</string>
   <string name="advanced_search_exact_phrase">Presná fráza</string>
   <string name="advanced_search_exclude_words">Bez týchto slov</string>
-  <string name="advanced_search_any_words">Ktorékoľvek z týchto slov</string>
+  <string name="advanced_search_any_words">Ktorékoľvek slovo</string>
   <string name="advanced_search_in_title">Slová v názve</string>
   <string name="advanced_search_namespace">Hľadať v</string>
   <string name="advanced_search_namespace_articles">Články</string>
@@ -581,6 +581,7 @@
   <string name="advanced_search_namespace_project">Stránky Wikipédie</string>
   <string name="advanced_search_namespace_help">Pomocník</string>
   <string name="advanced_search_namespace_all">Všetko uvedené</string>
+  <string name="advanced_search_namespace_articles_talk">Články a diskusie</string>
   <string name="advanced_search_sort">Zoradiť podľa</string>
   <string name="advanced_search_sort_relevance">Relevantnosti</string>
   <string name="advanced_search_sort_last_edit">Poslednej úpravy</string>
@@ -590,8 +591,18 @@
   <string name="advanced_search_reset">Vymazať</string>
   <string name="advanced_search_chip">Filtre: %d</string>
   <string name="advanced_search_clear">Zrušiť filtre</string>
-  <string name="preference_title_advanced_search">Rozšírené vyhľadávanie</string>
-  <string name="preference_summary_advanced_search">Tlačidlo filtrov v riadku vyhľadávania: presná fráza, vylúčené slová, názov, typ stránok a zoradenie.</string>
+  <string name="advanced_search_result_sections">Sekcie článku</string>
+  <string name="advanced_search_result_topics">Témy diskusie</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ ďalšia %d sekcia</item>
+    <item quantity="few">+ ďalšie %d sekcie</item>
+    <item quantity="many">+ ďalších %d sekcie</item>
+    <item quantity="other">+ ďalších %d sekcií</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Súvisiace obrázky z Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Zobraziť ďalšie obrázky</string>
+  <string name="advanced_search_result_expand">Rozbaliť výsledok</string>
+  <string name="advanced_search_result_collapse">Zbaliť výsledok</string>
   <string name="text_hyphenation_label">Delenie</string>
   <string name="auto_translate_section_title">Automatický preklad</string>
   <string name="preference_title_auto_translate_language">Cieľový jazyk</string>

@@ -577,12 +577,12 @@
     <string name="margin_size_decrease">Decrease margin size</string>
     <string name="margin_size_label">Margin</string>
     <string name="text_justify_label">Justify</string>
-    <string name="preference_title_search_snippets">Text snippets in search</string>
-    <string name="preference_summary_search_snippets">Show article text with the search words while typing. Each search makes one extra network request.</string>
     <string name="advanced_search_title">Advanced search</string>
+    <string name="advanced_search_words">Search words</string>
+    <string name="advanced_search_all_words">All words</string>
     <string name="advanced_search_exact_phrase">Exact phrase</string>
     <string name="advanced_search_exclude_words">Without these words</string>
-    <string name="advanced_search_any_words">Any of these words</string>
+    <string name="advanced_search_any_words">Any word</string>
     <string name="advanced_search_in_title">Words in the title</string>
     <string name="advanced_search_namespace">Search in</string>
     <string name="advanced_search_namespace_articles">Articles</string>
@@ -592,6 +592,7 @@
     <string name="advanced_search_namespace_project">Wikipedia pages</string>
     <string name="advanced_search_namespace_help">Help pages</string>
     <string name="advanced_search_namespace_all">All of the above</string>
+    <string name="advanced_search_namespace_articles_talk">Articles and talk pages</string>
     <string name="advanced_search_sort">Sort by</string>
     <string name="advanced_search_sort_relevance">Relevance</string>
     <string name="advanced_search_sort_last_edit">Last edited</string>
@@ -601,8 +602,16 @@
     <string name="advanced_search_reset">Reset</string>
     <string name="advanced_search_chip">Filters: %d</string>
     <string name="advanced_search_clear">Clear filters</string>
-    <string name="preference_title_advanced_search">Advanced search</string>
-    <string name="preference_summary_advanced_search">Show a filter button in the search bar: exact phrase, excluded words, title, page type and sort order.</string>
+    <string name="advanced_search_result_sections">Sections in the article</string>
+    <string name="advanced_search_result_topics">Topics on the talk page</string>
+    <plurals name="advanced_search_result_more_sections">
+        <item quantity="one">+ %d more section</item>
+        <item quantity="other">+ %d more sections</item>
+    </plurals>
+    <string name="advanced_search_result_commons_images">Related images from Wikimedia Commons</string>
+    <string name="advanced_search_result_more_images">View more images</string>
+    <string name="advanced_search_result_expand">Expand result</string>
+    <string name="advanced_search_result_collapse">Collapse result</string>
     <string name="text_hyphenation_label">Hyphenation</string>
     <string name="reading_focus_mode">Reading focus mode</string>
     <string name="reading_focus_mode_detail">Hides edit features and bottom toolbar on scroll</string>

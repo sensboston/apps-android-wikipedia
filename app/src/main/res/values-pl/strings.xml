@@ -586,12 +586,12 @@
   <string name="margin_size_decrease">Zmniejsz marginesy</string>
   <string name="margin_size_label">Marginesy</string>
   <string name="text_justify_label">Justowanie</string>
-  <string name="preference_title_search_snippets">Fragmenty tekstu w wyszukiwaniu</string>
-  <string name="preference_summary_search_snippets">Podczas pisania pokazuje tekst artykułu ze szukanymi słowami. Każde wyszukiwanie wysyła jedno dodatkowe zapytanie sieciowe.</string>
   <string name="advanced_search_title">Wyszukiwanie zaawansowane</string>
+  <string name="advanced_search_words">Szukane słowa</string>
+  <string name="advanced_search_all_words">Wszystkie słowa</string>
   <string name="advanced_search_exact_phrase">Dokładna fraza</string>
   <string name="advanced_search_exclude_words">Bez tych słów</string>
-  <string name="advanced_search_any_words">Dowolne z tych słów</string>
+  <string name="advanced_search_any_words">Dowolne słowo</string>
   <string name="advanced_search_in_title">Słowa w tytule</string>
   <string name="advanced_search_namespace">Szukaj w</string>
   <string name="advanced_search_namespace_articles">Artykuły</string>
@@ -601,6 +601,7 @@
   <string name="advanced_search_namespace_project">Strony Wikipedii</string>
   <string name="advanced_search_namespace_help">Pomoc</string>
   <string name="advanced_search_namespace_all">Wszystkie powyższe</string>
+  <string name="advanced_search_namespace_articles_talk">Artykuły i dyskusje</string>
   <string name="advanced_search_sort">Sortuj według</string>
   <string name="advanced_search_sort_relevance">Trafności</string>
   <string name="advanced_search_sort_last_edit">Ostatniej edycji</string>
@@ -610,8 +611,18 @@
   <string name="advanced_search_reset">Resetuj</string>
   <string name="advanced_search_chip">Filtry: %d</string>
   <string name="advanced_search_clear">Wyczyść filtry</string>
-  <string name="preference_title_advanced_search">Wyszukiwanie zaawansowane</string>
-  <string name="preference_summary_advanced_search">Przycisk filtrów w pasku wyszukiwania: dokładna fraza, wykluczone słowa, tytuł, typ stron i sortowanie.</string>
+  <string name="advanced_search_result_sections">Sekcje artykułu</string>
+  <string name="advanced_search_result_topics">Wątki dyskusji</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ %d więcej sekcja</item>
+    <item quantity="few">+ %d więcej sekcje</item>
+    <item quantity="many">+ %d więcej sekcji</item>
+    <item quantity="other">+ %d więcej sekcji</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Powiązane obrazy z Wikimedia Commons</string>
+  <string name="advanced_search_result_more_images">Zobacz więcej obrazów</string>
+  <string name="advanced_search_result_expand">Rozwiń wynik</string>
+  <string name="advanced_search_result_collapse">Zwiń wynik</string>
   <string name="text_hyphenation_label">Dzielenie</string>
   <string name="auto_translate_section_title">Automatyczne tłumaczenie</string>
   <string name="preference_title_auto_translate_language">Język docelowy</string>

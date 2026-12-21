@@ -597,12 +597,12 @@
   <string name="margin_size_decrease">Уменьшить поля</string>
   <string name="margin_size_label">Поля</string>
   <string name="text_justify_label">По ширине</string>
-  <string name="preference_title_search_snippets">Фрагменты текста в поиске</string>
-  <string name="preference_summary_search_snippets">Показывать текст статьи с искомыми словами прямо при наборе. Каждый поиск делает один дополнительный сетевой запрос.</string>
   <string name="advanced_search_title">Расширенный поиск</string>
+  <string name="advanced_search_words">Слова для поиска</string>
+  <string name="advanced_search_all_words">Все слова</string>
   <string name="advanced_search_exact_phrase">Точная фраза</string>
   <string name="advanced_search_exclude_words">Без этих слов</string>
-  <string name="advanced_search_any_words">Любое из этих слов</string>
+  <string name="advanced_search_any_words">Любое из слов</string>
   <string name="advanced_search_in_title">Слова в заголовке</string>
   <string name="advanced_search_namespace">Где искать</string>
   <string name="advanced_search_namespace_articles">Статьи</string>
@@ -612,6 +612,7 @@
   <string name="advanced_search_namespace_project">Страницы Википедии</string>
   <string name="advanced_search_namespace_help">Справка</string>
   <string name="advanced_search_namespace_all">Всё перечисленное</string>
+  <string name="advanced_search_namespace_articles_talk">Статьи и обсуждения</string>
   <string name="advanced_search_sort">Сортировка</string>
   <string name="advanced_search_sort_relevance">По релевантности</string>
   <string name="advanced_search_sort_last_edit">По дате правки</string>
@@ -621,8 +622,18 @@
   <string name="advanced_search_reset">Сбросить</string>
   <string name="advanced_search_chip">Фильтры: %d</string>
   <string name="advanced_search_clear">Сбросить фильтры</string>
-  <string name="preference_title_advanced_search">Расширенный поиск</string>
-  <string name="preference_summary_advanced_search">Кнопка фильтров в строке поиска: точная фраза, исключённые слова, заголовок, тип страниц и сортировка.</string>
+  <string name="advanced_search_result_sections">Разделы в статье</string>
+  <string name="advanced_search_result_topics">Темы обсуждения</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ ещё %d секция</item>
+    <item quantity="few">+ ещё %d секции</item>
+    <item quantity="many">+ ещё %d секций</item>
+    <item quantity="other">+ ещё %d секции</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Связанные изображения на Викискладе</string>
+  <string name="advanced_search_result_more_images">Показать больше изображений</string>
+  <string name="advanced_search_result_expand">Развернуть результат</string>
+  <string name="advanced_search_result_collapse">Свернуть результат</string>
   <string name="text_hyphenation_label">Переносы</string>
   <string name="auto_translate_section_title">Автоперевод</string>
   <string name="preference_title_auto_translate_language">Язык перевода</string>

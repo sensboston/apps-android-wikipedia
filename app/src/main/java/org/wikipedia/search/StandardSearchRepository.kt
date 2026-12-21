@@ -11,7 +11,6 @@ import org.wikipedia.dataclient.ServiceFactory
 import org.wikipedia.dataclient.WikiSite
 import org.wikipedia.dataclient.mwapi.MwQueryResponse
 import org.wikipedia.search.interleave.InterleaveListInfo
-import org.wikipedia.settings.Prefs
 import org.wikipedia.util.StringUtil
 
 class StandardSearchRepository(
@@ -50,36 +49,6 @@ class StandardSearchRepository(
                         localResults.addAll(it.results.take(1))
                     }
                 }
-            }
-            // The interleaved (semantic) search merges its own snippets, so leave it as is.
-            if (Prefs.isSearchSnippetsEnabled && !mergesFullTextSnippets) {
-                // Run title (prefix) search and full-text search in parallel, so that
-                // text snippets with the search term are shown while typing.
-                val (prefixResponse, fullTextResponse) = withContext(Dispatchers.IO) {
-                    val prefixDeferred = async { ServiceFactory.get(wikiSite).prefixSearchResponse(searchTerm, batchSize, 0) }
-                    val fullTextDeferred = async { ServiceFactory.get(wikiSite).fullTextSearchResponse(searchTerm, batchSize, null) }
-                    prefixDeferred.await() to fullTextDeferred.await()
-                }
-                lastXSearchIdPrefix = prefixResponse.headers()["x-search-id"]
-                lastXSearchIdFullText = fullTextResponse.headers()["x-search-id"]
-                response = fullTextResponse.body()
-                currentContinuation = response?.continuation?.gsroffset
-                val prefixResults = SearchResultsViewModel.buildList(prefixResponse.body(), invokeSource, wikiSite, SearchResult.SearchResultType.PREFIX)
-                val fullTextResults = SearchResultsViewModel.buildList(response, invokeSource, wikiSite, SearchResult.SearchResultType.FULL_TEXT)
-                val snippetsByPageId = fullTextResults.filter { !it.snippet.isNullOrBlank() }.associateBy { it.pageId }
-                // Title matches keep opening the article top, but borrow the text snippet if there is one.
-                lexicalResults.addAll(prefixResults.map { result ->
-                    val match = snippetsByPageId[result.pageId]
-                    if (result.snippet.isNullOrBlank() && match != null) result.copy(snippet = match.snippet) else result
-                })
-                lexicalResults.addAll(fullTextResults)
-                return StandardSearchResults(
-                    results = lexicalResults.distinctBy { it.pageId },
-                    continuation = currentContinuation,
-                    xSearchIdPrefix = lastXSearchIdPrefix,
-                    xSearchIdFullText = lastXSearchIdFullText,
-                    localResults = localResults.distinctBy { it.pageTitle.prefixedText }
-                )
             }
             val prefixResponse = ServiceFactory.get(wikiSite).prefixSearchResponse(searchTerm, batchSize, 0)
             lastXSearchIdPrefix = prefixResponse.headers()["x-search-id"]

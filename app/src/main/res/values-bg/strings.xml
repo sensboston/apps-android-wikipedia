@@ -496,12 +496,12 @@
   <string name="margin_size_decrease">Намаляване на полетата</string>
   <string name="margin_size_label">Полета</string>
   <string name="text_justify_label">Подравняване</string>
-  <string name="preference_title_search_snippets">Откъси от текста в търсенето</string>
-  <string name="preference_summary_search_snippets">Показва текст от статията с търсените думи, докато пишете. Всяко търсене прави една допълнителна мрежова заявка.</string>
   <string name="advanced_search_title">Разширено търсене</string>
+  <string name="advanced_search_words">Думи за търсене</string>
+  <string name="advanced_search_all_words">Всички думи</string>
   <string name="advanced_search_exact_phrase">Точна фраза</string>
   <string name="advanced_search_exclude_words">Без тези думи</string>
-  <string name="advanced_search_any_words">Някоя от тези думи</string>
+  <string name="advanced_search_any_words">Някоя от думите</string>
   <string name="advanced_search_in_title">Думи в заглавието</string>
   <string name="advanced_search_namespace">Търсене в</string>
   <string name="advanced_search_namespace_articles">Статии</string>
@@ -511,6 +511,7 @@
   <string name="advanced_search_namespace_project">Страници на Уикипедия</string>
   <string name="advanced_search_namespace_help">Помощ</string>
   <string name="advanced_search_namespace_all">Всичко изброено</string>
+  <string name="advanced_search_namespace_articles_talk">Статии и беседи</string>
   <string name="advanced_search_sort">Подреждане</string>
   <string name="advanced_search_sort_relevance">По уместност</string>
   <string name="advanced_search_sort_last_edit">По последна редакция</string>
@@ -520,8 +521,16 @@
   <string name="advanced_search_reset">Изчисти</string>
   <string name="advanced_search_chip">Филтри: %d</string>
   <string name="advanced_search_clear">Изчисти филтрите</string>
-  <string name="preference_title_advanced_search">Разширено търсене</string>
-  <string name="preference_summary_advanced_search">Бутон за филтри в лентата за търсене: точна фраза, изключени думи, заглавие, вид страници и подреждане.</string>
+  <string name="advanced_search_result_sections">Раздели в статията</string>
+  <string name="advanced_search_result_topics">Теми в беседата</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ още %d раздел</item>
+    <item quantity="other">+ още %d раздела</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Свързани изображения от Общомедия</string>
+  <string name="advanced_search_result_more_images">Още изображения</string>
+  <string name="advanced_search_result_expand">Разгъване на резултата</string>
+  <string name="advanced_search_result_collapse">Свиване на резултата</string>
   <string name="text_hyphenation_label">Сричкопренасяне</string>
   <string name="auto_translate_section_title">Автоматичен превод</string>
   <string name="preference_title_auto_translate_language">Език на превода</string>

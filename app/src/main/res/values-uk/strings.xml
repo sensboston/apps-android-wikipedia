@@ -571,12 +571,12 @@
   <string name="margin_size_decrease">Зменшити поля</string>
   <string name="margin_size_label">Поля</string>
   <string name="text_justify_label">По ширині</string>
-  <string name="preference_title_search_snippets">Фрагменти тексту в пошуку</string>
-  <string name="preference_summary_search_snippets">Показувати текст статті з шуканими словами під час введення. Кожен пошук робить один додатковий мережевий запит.</string>
   <string name="advanced_search_title">Розширений пошук</string>
+  <string name="advanced_search_words">Слова для пошуку</string>
+  <string name="advanced_search_all_words">Усі слова</string>
   <string name="advanced_search_exact_phrase">Точна фраза</string>
   <string name="advanced_search_exclude_words">Без цих слів</string>
-  <string name="advanced_search_any_words">Будь-яке з цих слів</string>
+  <string name="advanced_search_any_words">Будь-яке зі слів</string>
   <string name="advanced_search_in_title">Слова в заголовку</string>
   <string name="advanced_search_namespace">Де шукати</string>
   <string name="advanced_search_namespace_articles">Статті</string>
@@ -586,6 +586,7 @@
   <string name="advanced_search_namespace_project">Сторінки Вікіпедії</string>
   <string name="advanced_search_namespace_help">Довідка</string>
   <string name="advanced_search_namespace_all">Усе перелічене</string>
+  <string name="advanced_search_namespace_articles_talk">Статті та обговорення</string>
   <string name="advanced_search_sort">Сортування</string>
   <string name="advanced_search_sort_relevance">За релевантністю</string>
   <string name="advanced_search_sort_last_edit">За датою редагування</string>
@@ -595,8 +596,18 @@
   <string name="advanced_search_reset">Скинути</string>
   <string name="advanced_search_chip">Фільтри: %d</string>
   <string name="advanced_search_clear">Скинути фільтри</string>
-  <string name="preference_title_advanced_search">Розширений пошук</string>
-  <string name="preference_summary_advanced_search">Кнопка фільтрів у рядку пошуку: точна фраза, виключені слова, заголовок, тип сторінок і сортування.</string>
+  <string name="advanced_search_result_sections">Розділи статті</string>
+  <string name="advanced_search_result_topics">Теми обговорення</string>
+  <plurals name="advanced_search_result_more_sections">
+    <item quantity="one">+ ще %d розділ</item>
+    <item quantity="few">+ ще %d розділи</item>
+    <item quantity="many">+ ще %d розділів</item>
+    <item quantity="other">+ ще %d розділу</item>
+  </plurals>
+  <string name="advanced_search_result_commons_images">Пов\'язані зображення з Вікісховища</string>
+  <string name="advanced_search_result_more_images">Переглянути більше зображень</string>
+  <string name="advanced_search_result_expand">Розгорнути результат</string>
+  <string name="advanced_search_result_collapse">Згорнути результат</string>
   <string name="text_hyphenation_label">Перенесення</string>
   <string name="auto_translate_section_title">Автопереклад</string>
   <string name="preference_title_auto_translate_language">Мова перекладу</string>

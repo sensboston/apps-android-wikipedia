@@ -166,13 +166,18 @@ object Prefs {
         get() = PrefsIoUtil.getBoolean(R.string.preference_key_text_hyphenation, true)
         set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_text_hyphenation, value)
 
-    var isSearchSnippetsEnabled
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_search_snippets, false)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_search_snippets, value)
+    // The words mode, the page type and the sort order of the advanced search are remembered between searches.
+    var advancedSearchWordsMode
+        get() = PrefsIoUtil.getString(R.string.preference_key_advanced_search_words_mode, null).orEmpty()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_advanced_search_words_mode, value)
 
-    var isAdvancedSearchEnabled
-        get() = PrefsIoUtil.getBoolean(R.string.preference_key_advanced_search, false)
-        set(value) = PrefsIoUtil.setBoolean(R.string.preference_key_advanced_search, value)
+    var advancedSearchNamespace
+        get() = PrefsIoUtil.getString(R.string.preference_key_advanced_search_namespace, null).orEmpty()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_advanced_search_namespace, value)
+
+    var advancedSearchSort
+        get() = PrefsIoUtil.getString(R.string.preference_key_advanced_search_sort, null).orEmpty()
+        set(value) = PrefsIoUtil.setString(R.string.preference_key_advanced_search_sort, value)
 
     var translateLanguageCode
         get() = PrefsIoUtil.getString(R.string.preference_key_translate_language, "").orEmpty()
