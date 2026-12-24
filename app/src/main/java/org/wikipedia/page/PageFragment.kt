@@ -873,12 +873,64 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                     observer.observe(h, { subtree: true, childList: true, characterData: true });
                 });
 
+                // element.js translates the text between links piece by piece and trims the spaces at the
+                // edges of each piece, so words stick to links. Remember where the original had a space next
+                // to a link, and put back only those spaces after translation. Languages written without
+                // spaces between words are left alone.
+                var keepLinkSpaces = ['ja', 'zh', 'zh-CN', 'zh-TW', 'th', 'lo', 'km', 'my'].indexOf('$targetLang') < 0;
+                var blockTags = /^(P|DIV|LI|TD|TH|DD|DT|SECTION|BODY|UL|OL|TABLE|TR|BLOCKQUOTE|FIGCAPTION|CAPTION|H[1-6])$/;
+                function textBeside(node, before) {
+                    var n = node;
+                    while (n && !(before ? n.previousSibling : n.nextSibling)) {
+                        n = n.parentNode;
+                        if (!n || (n.nodeType === 1 && blockTags.test(n.tagName))) return null;
+                    }
+                    if (!n) return null;
+                    return (before ? n.previousSibling : n.nextSibling).textContent;
+                }
+                function markLinkSpaces(root) {
+                    if (!keepLinkSpaces || root.nodeType !== 1) return;
+                    var links = root.tagName === 'A' ? [root] : root.querySelectorAll('a');
+                    for (var i = 0; i < links.length; i++) {
+                        var a = links[i];
+                        if (a.dataset.wsb !== undefined) continue;
+                        var b = textBeside(a, true), f = textBeside(a, false);
+                        a.dataset.wsb = b && /\s${'$'}/.test(b) ? '1' : '0';
+                        a.dataset.wsa = f && /^\s/.test(f) ? '1' : '0';
+                    }
+                }
+                function restoreLinkSpaces() {
+                    document.querySelectorAll('a[data-wsb="1"], a[data-wsa="1"]').forEach(function(a) {
+                        var text = a.textContent || '';
+                        if (!text.trim()) return;
+                        if (a.dataset.wsb === '1') {
+                            var b = textBeside(a, true);
+                            if (b && !/\s${'$'}/.test(b) && !/[(\[{«„“"'\/]${'$'}/.test(b))
+                                a.parentNode.insertBefore(document.createTextNode(' '), a);
+                        }
+                        if (a.dataset.wsa === '1') {
+                            var f = textBeside(a, false);
+                            if (f && !/^\s/.test(f) && !/^[.,;:!?)\]}»“”"'…]/.test(f))
+                                a.parentNode.insertBefore(document.createTextNode(' '), a.nextSibling);
+                        }
+                    });
+                }
+                markLinkSpaces(document.body);
+                if (keepLinkSpaces) {
+                    var spaceTimer = null;
+                    new MutationObserver(function() {
+                        clearTimeout(spaceTimer);
+                        spaceTimer = setTimeout(restoreLinkSpaces, 300);
+                    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+                }
+
                 // Watch for lazy-loaded sections: fix Cast before element.js translates them
                 // Registered before element.js script loads — fires first when new nodes appear
                 var castWatcher = new MutationObserver(function(mutations) {
                     mutations.forEach(function(m) {
                         m.addedNodes.forEach(function(added) {
                             if (added.nodeType !== 1) return;
+                            markLinkSpaces(added);
                             var headings = [];
                             if (added.tagName === 'H2' || added.tagName === 'H3') headings.push(added);
                             added.querySelectorAll('h2, h3').forEach(function(h) { headings.push(h); });
