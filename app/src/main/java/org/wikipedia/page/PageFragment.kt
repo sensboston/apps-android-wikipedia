@@ -899,7 +899,40 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                         a.dataset.wsa = f && /^\s/.test(f) ? '1' : '0';
                     }
                 }
+                // The text node right before or after a link in reading order, and the last text inside a link.
+                function textNodeBeside(a, before) {
+                    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    if (before) {
+                        walker.currentNode = a;
+                    } else {
+                        var last = a;
+                        while (last.lastChild) last = last.lastChild;
+                        walker.currentNode = last;
+                    }
+                    var n;
+                    while ((n = before ? walker.previousNode() : walker.nextNode()) && n.nodeValue === '') {}
+                    return n;
+                }
+                function lastTextInside(a) {
+                    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n, last = null;
+                    while ((n = walker.nextNode())) { if (n.nodeValue !== '') last = n; }
+                    return last;
+                }
+                var closingPunct = /^\s+(?=[.,;:!?)\]}»…])/;
+                // Google also adds spaces where the original had none: between a link and the punctuation after it.
+                function trimSpaceBeforePunct(a) {
+                    var next = textNodeBeside(a, false);
+                    if (!next) return;
+                    if (closingPunct.test(next.nodeValue)) {
+                        next.nodeValue = next.nodeValue.replace(closingPunct, '');
+                    } else if (!/^[.,;:!?)\]}»…]/.test(next.nodeValue)) {
+                        return;
+                    }
+                    var inside = lastTextInside(a);
+                    if (inside && /\s+${'$'}/.test(inside.nodeValue)) inside.nodeValue = inside.nodeValue.replace(/\s+${'$'}/, '');
+                }
                 function restoreLinkSpaces() {
+                    document.querySelectorAll('a[data-wsa="0"]').forEach(trimSpaceBeforePunct);
                     document.querySelectorAll('a[data-wsb="1"], a[data-wsa="1"]').forEach(function(a) {
                         var text = a.textContent || '';
                         if (!text.trim()) return;
@@ -915,6 +948,16 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                         }
                     });
                 }
+                // Google treats footnote markers and IPA transcriptions as text and spaces them out
+                // ("[ 5 ]", "/ ˈ t ʌ l . s ə /"), so keep them out of the translation.
+                function protectFromTranslation(root) {
+                    if (root.nodeType !== 1) return;
+                    root.querySelectorAll('sup.reference, sup.mw-ref, .mw-ref, .IPA, .ipa, .IPA-nowrap').forEach(function(el) {
+                        el.setAttribute('translate', 'no');
+                        el.classList.add('notranslate');
+                    });
+                }
+                protectFromTranslation(document.body);
                 markLinkSpaces(document.body);
                 if (keepLinkSpaces) {
                     var spaceTimer = null;
@@ -930,6 +973,7 @@ class PageFragment : Fragment(), BackPressedHandler, CommunicationBridge.Communi
                     mutations.forEach(function(m) {
                         m.addedNodes.forEach(function(added) {
                             if (added.nodeType !== 1) return;
+                            protectFromTranslation(added);
                             markLinkSpaces(added);
                             var headings = [];
                             if (added.tagName === 'H2' || added.tagName === 'H3') headings.push(added);

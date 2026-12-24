@@ -36,6 +36,8 @@ object JavaScriptActionHandler {
         val rules = mutableListOf<String>()
         if (Prefs.isTextJustifyEnabled) {
             rules.add("text-align: justify !important")
+            // Breaks lines with the whole paragraph in view, so fewer lines are stretched by justification.
+            rules.add("text-wrap: pretty")
         }
         if (Prefs.isTextHyphenationEnabled) {
             rules.add("-webkit-hyphens: auto !important")
